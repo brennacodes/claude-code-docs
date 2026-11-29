@@ -742,8 +742,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/desktop",
       "original_md_url": "https://code.claude.com/docs/en/desktop.md",
-      "hash": "b80237d0edd34df26764c6785a53be772388e2b4a9087b0d6ab37218d1ce62d9",
-      "last_updated": "2026-11-28T21:02:05.557214"
+      "hash": "f6d4e8c74628f6c465af402431a7a56a6a09daaf0ed0c1a5ab055208d2ef1fb0",
+      "last_updated": "2026-11-29T18:02:34.455569"
     },
     "claude-code/desktop-ios-simulator.md": {
       "source": "claude-code",
@@ -806,8 +806,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/errors",
       "original_md_url": "https://code.claude.com/docs/en/errors.md",
-      "hash": "dda0a1a5b94580cbc3a23725b51459998ba6cde815b968033ccf218f284cf881",
-      "last_updated": "2026-11-28T21:02:09.897132"
+      "hash": "e7c6d7ce8474cb97dacfed91ec701b58503ffc6c0bc9c4196526fed3bf60551d",
+      "last_updated": "2026-11-29T18:02:38.856564"
     },
     "claude-code/fast-mode.md": {
       "source": "claude-code",
@@ -9469,15 +9469,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-11-29T15:14:01.023932",
-    "fetch_duration_seconds": 753.860824,
+    "last_fetch_completed": "2026-11-29T18:13:45.005372",
+    "fetch_duration_seconds": 720.612444,
     "total_files": 1180,
     "total_successful": 1181,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-11-29T15:14:01.023956",
+  "last_updated": "2026-11-29T18:13:45.005425",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
