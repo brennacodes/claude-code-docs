@@ -598,8 +598,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/code-review",
       "original_md_url": "https://code.claude.com/docs/en/code-review.md",
-      "hash": "61855844dc0bb13f197f1c3c6ee14abfbf4d1514de19e35da986fa41920b65f1",
-      "last_updated": "2026-11-25T03:03:11.326942"
+      "hash": "e5eaa8d936f90e7f6ca82242214176957d0833b96735f0e4ccfd04830e0a53f1",
+      "last_updated": "2026-11-29T03:03:02.631726"
     },
     "claude-code/code-review-costs.md": {
       "source": "claude-code",
@@ -614,8 +614,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/code-review-customize",
       "original_md_url": "https://code.claude.com/docs/en/code-review-customize.md",
-      "hash": "c91cb33597d17add203a617da2cbf2582fce7f072ceb6312efc9c70d216c7224",
-      "last_updated": "2026-11-06T03:02:20.562551"
+      "hash": "41fc62841b48af1f4c6019c2f53ac1b12767d148c0bb55066f3b237af6958fe4",
+      "last_updated": "2026-11-29T03:03:03.694479"
     },
     "claude-code/code-review-local.md": {
       "source": "claude-code",
@@ -9469,15 +9469,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-11-29T00:18:24.581271",
-    "fetch_duration_seconds": 791.392233,
+    "last_fetch_completed": "2026-11-29T03:14:55.542056",
+    "fetch_duration_seconds": 752.892695,
     "total_files": 1180,
     "total_successful": 1181,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-11-29T00:18:24.581296",
+  "last_updated": "2026-11-29T03:14:55.542082",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
