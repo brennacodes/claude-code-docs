@@ -12,6 +12,12 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### November 30, 2026
+
+* The [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api) now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at `GET /v1/organizations/analytics/projects`. The classic project usage endpoint reports classic projects only. See [How metrics are defined](https://platform.claude.com/docs/en/manage-claude/analytics-api#how-metrics-are-defined).
+* We’ve retired the Claude Sonnet 4.5 model (`claude-sonnet-4-5-20250929` and `claude-sonnet-4-5`) on the Claude API. All requests to this model on the Claude API will now return an error. We recommend upgrading to Claude Sonnet 5.5. See [Migrating from Claude Sonnet 4.5 or earlier](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45). To check which dates apply on other platforms, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+* The [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) now covers the new projects experience, in beta for Claude Enterprise organizations. The project endpoints return these projects with `is_coordinated` set to `true` and IDs that start with `chan_`, and the remote session endpoints return their sessions. A new `project_ids[]` filter on the remote session list returns the sessions of the projects that you name, and takes only these projects’ IDs. See [The new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience).
+
 ### November 23, 2026
 
 * A fix is live for an undercount of web searches in the [List User Activity](https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list) endpoint of the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api). The top-level `web_search_count` did not count every search tool that Claude uses in chats, so it left out some searches. It now includes them, so it can be higher. Most of the added searches come from [Chat and Cowork unified](https://platform.claude.com/docs/en/manage-claude/analytics-api#how-metrics-are-defined).

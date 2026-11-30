@@ -1,121 +1,259 @@
 ---
-title: Claude Sonnet 4.5
-url: https://platform.claude.com/docs/en/models/sonnet-4-5/overview
-description: "Claude Sonnet 4.5 reference: lifecycle status, model IDs on every platform, context window, output limits, pricing, and migration resources. Claude Sonnet 4.5 is a deprecated model; Claude Sonnet 5.5 is the current Sonnet model."
+title: Model deprecations
+url: https://platform.claude.com/docs/en/about-claude/model-deprecations
+description: See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
 ---
 
-**Deprecated.** Released September 29, 2025.
+As safer and more capable models launch, Anthropic regularly retires older ones. Applications relying on Claude models might need occasional updates to keep working.
 
-Claude Sonnet 4.5 is deprecated: it is still functional but no longer recommended, and retires on November 30, 2026. Recommended replacement: Claude Sonnet 5.5. [See Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) · [Migrate to Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45)
+This page lists all API deprecations, along with recommended replacements.
 
-Model ID: `claude-sonnet-4-5-20250929`
+## Overview
 
-Context window: 200K tokens · Max output: 64K tokens · Input pricing: $3 / MTok · Output pricing: $15 / MTok
+Anthropic uses the following terms to describe the model lifecycle:
 
-[Announcement](https://www.anthropic.com/news/claude-sonnet-4-5)
+* **Active:** The model is fully supported and recommended for use.
+* **Legacy:** The model will no longer receive updates and might be deprecated in the future.
+* **Deprecated:** The model is still functional but no longer recommended. Anthropic provides a recommended replacement and assigns a retirement date.
+* **Retired:** The model is no longer available for use. Requests to retired models fail.
 
-## How it compares to the current lineup
+<Warning>
+  Deprecated models are likely to be less reliable than active models. Move workloads to active models to maintain the highest level of support and reliability.
+</Warning>
 
-| Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) | 1M | 128K | $8 / $40 | Adaptive (always on) | `high` | Jun 2026 |
-| [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) | 1M | 128K | $4 / $20 | Adaptive (always on) | `medium` | Jun 2026 |
-| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | 1M | 128K | $2 / $10 | Adaptive | `high` | Jun 2026 |
-| **Claude Sonnet 4.5** (this model) | 200K | 64K | $3 / $15 | Extended | — | Jan 2025 |
-| [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | 1M | 128K | From $0.10 / $0.50 | Adaptive | `medium` | Jun 2026 |
+The dates on this page apply to Anthropic-operated platforms: the Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), and [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry). Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Amazon Bedrock, set their own retirement schedules, so a model’s lifecycle status and dates can differ. See the [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models), [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), and [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed#api-model-ids) model tables.
 
-* **Context:** 1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer (introduced with Claude Opus 4.7); models before it fit about 750k words in 1M tokens. 200k tokens is roughly 150k words.
-* **Max output:** Synchronous Messages API limit. On the Message Batches API, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6 support up to 300k output tokens with the output-300k-2026-03-24 beta header.
-* **Price / MTok:** Input / output, base price per million tokens. Batch API requests are 50% off; prompt caching reads cost 10% of the base input price (2.5% on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, 5% on Claude Opus 5.5 and Claude Sonnet 5.5). See Pricing for the full list.
-* **Thinking:** Adaptive thinking lets the model decide how much to think, steered by effort. Extended thinking is the manual budget\_tokens mode on earlier models.
-* **Default effort:** The effort parameter’s default on the Claude API. Models without a value don’t support the parameter.
-* **Knowledge cutoff:** Reliable knowledge cutoff: the date through which the model’s knowledge is most extensive and reliable.
+## Migrating to replacements
 
-## Specifications
+Once a model is deprecated, migrate all usage to its [recommended replacement](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) or another active model before the retirement date. Once the model is retired, requests to it fail. On the Claude API, the Messages API returns a [404 `not_found_error`](https://platform.claude.com/docs/en/api/errors#http-errors).
 
-### Model IDs
+To help measure the performance of replacement models on your tasks, consider thorough testing of your applications with the new models well before the retirement date.
 
-| Platform | Model ID |
-| :---- | :---- |
-| Claude API | `claude-sonnet-4-5-20250929` |
-| Claude API alias | `claude-sonnet-4-5` |
-| [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy) | `global.anthropic.claude-sonnet-4-5-20250929-v1:0` |
-| [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-sonnet-4-5@20250929` |
-| [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | `claude-sonnet-4-5` |
-| [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) | `claude-sonnet-4-5` |
-| [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | `claude-sonnet-4-5-20250929` |
+For specific instructions on migrating to the latest Claude models, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
-### Pricing
+## Notifications
 
-| Feature | Value |
-| :---- | :---- |
-| Input | $3 / MTok |
-| Output | $15 / MTok |
-| [5m cache write](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | $3.75 / MTok |
-| [1h cache write](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | $6 / MTok |
-| [Cache read](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | $0.30 / MTok |
-| [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) | 50% discount on input and output |
+Before a model retires, Anthropic announces the retirement on this page. Anthropic also emails customers with active deployments of that model on the Claude API. If you use a cloud platform, even one that Anthropic operates, check [which retirement dates apply to you](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) instead of relying on an email. For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
 
-[Full price list](https://platform.claude.com/docs/en/about-claude/pricing)
+## Auditing model usage
 
-### Capabilities
+To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-| Feature | Value |
-| :---- | :---- |
-| [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 200K tokens |
-| Max output | 64K tokens |
-| [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) | Extended |
-| [Default effort](https://platform.claude.com/docs/en/build-with-claude/effort) | Not supported |
-| Input → output | Text and images → text |
-| Reliable knowledge cutoff | Jan 2025 |
-| Training data cutoff | Jul 2025 |
+1. Go to the [Usage](https://platform.claude.com/usage) page in Claude Console.
+2. Click **Export**.
+3. Review the downloaded CSV to see usage broken down by API key and model.
 
-### Availability
+This audit helps you locate any instances where your application is still using deprecated models, allowing you to prioritize updates to newer models before the retirement date.
 
-| Feature | Value |
-| :---- | :---- |
-| [Status](https://platform.claude.com/docs/en/about-claude/model-deprecations) | Deprecated |
-| Released | September 29, 2025 |
-| Deprecated | September 30, 2026 |
-| Retires | November 30, 2026 |
-| Platforms | Claude API, [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+## Best practices
 
-## Resources
+1. Regularly check the documentation for updates on model deprecations.
+2. Test your applications with newer models well before the retirement date of your current model.
+3. Update your code to use the recommended replacement model as soon as possible.
+4. Contact the support team if you need help with migration or have any questions.
 
-<CardGroup cols={3}>
-  <Card title="Migrate to Claude Sonnet 5.5" icon="arrows-left-right" href="https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-4-6">
-    What changes when moving from Claude Sonnet 4.5 and earlier Sonnet models to Claude Sonnet 5.5.
-  </Card>
+## Deprecation downsides and mitigations
 
-  <Card title="Claude Sonnet 5.5" icon="arrow-right" href="https://platform.claude.com/docs/en/models/sonnet-5-5/overview">
-    The current Sonnet model: overview, specs, and resources.
-  </Card>
-</CardGroup>
+Anthropic currently deprecates and retires models to ensure capacity for new model releases. This comes with downsides:
 
-## Reference
+* Users who value specific models must migrate to new versions.
+* Researchers lose access to models for ongoing and comparative studies.
+* Model retirement introduces safety- and model welfare-related risks.
 
-<CardGroup cols={3}>
-  <Card title="System prompt" icon="text" href="https://platform.claude.com/docs/en/release-notes/system-prompts/overview#claude-sonnet-4-5">
-    The system prompt Claude Sonnet 4.5 uses on claude.ai and the Claude apps.
-  </Card>
+At some point, Anthropic hopes to make past models publicly available again. In the meantime, Anthropic has committed to long-term preservation of model weights and other measures to help mitigate these impacts. For more details, see [Commitments on Model Deprecation and Preservation](https://www.anthropic.com/research/deprecation-commitments).
 
-  <Card title="System card" icon="file" href="https://www.anthropic.com/claude-sonnet-4-5-system-card">
-    Safety evaluations and deployment decisions for Claude Sonnet 4.5.
-  </Card>
+## Model status
 
-  <Card title="Pricing" icon="coins" href="https://platform.claude.com/docs/en/about-claude/pricing">
-    Full price list, including batch discounts and prompt caching rates.
-  </Card>
+Current and recently retired models are listed in the following table with their status:
 
-  <Card title="Model IDs and versioning" icon="fingerprint" href="https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions">
-    How model IDs, aliases, and pinned snapshots work.
-  </Card>
+| API model name | Current state | Deprecated | Tentative retirement date |
+| :---- | :---- | :---- | :---- |
+| claude-fable-5-2 | Active | N/A | Not sooner than November 9, 2027 |
+| claude-mythos-5-2 | Active | N/A | Not sooner than November 9, 2027 |
+| claude-fable-5-1 | Active | N/A | Not sooner than September 1, 2027 |
+| claude-mythos-5-1 | Active | N/A | Not sooner than September 1, 2027 |
+| claude-fable-5 | Active | N/A | Not sooner than June 9, 2027 |
+| claude-mythos-5 | Active | N/A | Not sooner than June 9, 2027 |
+| claude-mythos-preview | Deprecated | June 9, 2026 | To be announced |
+| claude-opus-5-5 | Active | N/A | Not sooner than September 22, 2027 |
+| claude-opus-5 | Active | N/A | Not sooner than July 24, 2027 |
+| claude-opus-4-8 | Active | N/A | Not sooner than May 28, 2027 |
+| claude-opus-4-7 | Active | N/A | Not sooner than April 16, 2027 |
+| claude-opus-4-6 | Active | N/A | Not sooner than February 5, 2027 |
+| claude-opus-4-5-20251101 | Deprecated | November 23, 2026 | January 22, 2027 |
+| claude-opus-4-1-20250805 | Retired | June 5, 2026 | August 5, 2026 |
+| claude-opus-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
+| claude-sonnet-5-5 | Active | N/A | Not sooner than September 28, 2027 |
+| claude-sonnet-5 | Active | N/A | Not sooner than June 30, 2027 |
+| claude-sonnet-4-6 | Active | N/A | Not sooner than February 17, 2027 |
+| claude-sonnet-4-5-20250929 | Retired | September 30, 2026 | November 30, 2026 |
+| claude-sonnet-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
+| claude-3-7-sonnet-20250219 | Retired | October 28, 2025 | February 19, 2026 |
+| claude-haiku-5-5 | Active | N/A | Not sooner than October 7, 2027 |
+| claude-haiku-4-5-20251001 | Active | N/A | Not sooner than October 15, 2026 |
+| claude-3-5-haiku-20241022 | Retired | December 19, 2025 | February 19, 2026 |
+| claude-3-haiku-20240307 | Retired | February 19, 2026 | April 20, 2026 |
 
-  <Card title="Model deprecations" icon="clock" href="https://platform.claude.com/docs/en/about-claude/model-deprecations">
-    Lifecycle status and retirement commitments for every Claude model.
-  </Card>
+## Deprecation history
 
-  <Card title="Amazon Bedrock (bedrock-runtime)" icon="cloud" href="https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy">
-    Claude Sonnet 4.5 is on the `bedrock-runtime` endpoint (the InvokeModel and Converse APIs), with Bedrock-style model IDs.
-  </Card>
-</CardGroup>
+All deprecations are listed in the following sections, with the most recent announcements first.
+
+### 2026-11-23: Claude Opus 4.5 model
+
+On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| January 22, 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-5` |
+
+This retirement includes `claude-opus-4-5`, the same model’s ID without a date.
+
+To migrate, see [Migrating from Claude Opus 4.5 or earlier](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-45) in the Claude Opus 5.5 migration guide.
+
+If you use a platform other than the Claude API, see [Overview](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) for which dates apply. For what to change, see [Migrating to replacements](https://platform.claude.com/docs/en/about-claude/model-deprecations#migrating-to-replacements).
+
+### 2026-09-30: Claude Sonnet 4.5 model
+
+<Note>
+  This model was retired on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) on November 30, 2026. It is available as a deprecated model on [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids).
+</Note>
+
+On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| November 30, 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-5` |
+
+This retirement includes `claude-sonnet-4-5`, the same model’s ID without a date.
+
+To migrate, see [Migrating from Claude Sonnet 4.5 or earlier](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45) in the Claude Sonnet 5.5 migration guide.
+
+If you use a platform other than the Claude API, see [Overview](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) for which dates apply.
+
+### 2026-06-05: Claude Opus 4.1 model
+
+<Note>
+  This model was retired August 5, 2026.
+</Note>
+
+On June 5, 2026, Anthropic notified developers using Claude Opus 4.1 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| August 5, 2026 | `claude-opus-4-1-20250805` | `claude-opus-4-8` |
+
+### 2026-04-14: Claude Sonnet 4 and Claude Opus 4 models
+
+<Note>
+  These models were retired June 15, 2026.
+</Note>
+
+On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claude Opus 4 models of their upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| June 15, 2026 | `claude-sonnet-4-20250514` | `claude-sonnet-5-5` |
+| June 15, 2026 | `claude-opus-4-20250514` | `claude-opus-4-8` |
+
+### 2026-02-19: Claude Haiku 3 model
+
+<Note>
+  This model was retired April 20, 2026.
+</Note>
+
+On February 19, 2026, Anthropic notified developers using Claude Haiku 3 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| April 20, 2026 | `claude-3-haiku-20240307` | `claude-haiku-4-5-20251001` |
+
+### 2025-12-19: Claude Haiku 3.5 model
+
+<Note>
+  This model was retired February 19, 2026.
+</Note>
+
+On December 19, 2025, Anthropic notified developers using Claude Haiku 3.5 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| February 19, 2026 | `claude-3-5-haiku-20241022` | `claude-haiku-4-5-20251001` |
+
+### 2025-10-28: Claude Sonnet 3.7 model
+
+<Note>
+  This model was retired February 19, 2026.
+</Note>
+
+On October 28, 2025, Anthropic notified developers using Claude Sonnet 3.7 of its upcoming retirement on the Claude API.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| February 19, 2026 | `claude-3-7-sonnet-20250219` | `claude-sonnet-5-5` |
+
+### 2025-08-13: Claude Sonnet 3.5 models
+
+<Note>
+  These models were retired October 28, 2025.
+</Note>
+
+On August 13, 2025, Anthropic notified developers using Claude Sonnet 3.5 models of their upcoming retirement.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| October 28, 2025 | `claude-3-5-sonnet-20240620` | `claude-sonnet-5-5` |
+| October 28, 2025 | `claude-3-5-sonnet-20241022` | `claude-sonnet-5-5` |
+
+### 2025-06-30: Claude Opus 3 model
+
+<Note>
+  This model was retired January 5, 2026.
+</Note>
+
+On June 30, 2025, Anthropic notified developers using Claude Opus 3 of its upcoming retirement.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| January 5, 2026 | `claude-3-opus-20240229` | `claude-opus-4-8` |
+
+### 2025-01-21: Claude 2, Claude 2.1, and Claude Sonnet 3 models
+
+<Note>
+  These models were retired July 21, 2025.
+</Note>
+
+On January 21, 2025, Anthropic notified developers using Claude 2, Claude 2.1, and Claude Sonnet 3 models of their upcoming retirements.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| July 21, 2025 | `claude-2.0` | `claude-opus-4-8` |
+| July 21, 2025 | `claude-2.1` | `claude-opus-4-8` |
+| July 21, 2025 | `claude-3-sonnet-20240229` | `claude-sonnet-5-5` |
+
+### 2024-09-04: Claude 1 and Instant models
+
+<Note>
+  These models were retired November 6, 2024.
+</Note>
+
+On September 4, 2024, Anthropic notified developers using Claude 1 and Instant models of their upcoming retirements.
+
+| Retirement date | Deprecated model | Recommended replacement |
+| ----- | ----- | ----- |
+| November 6, 2024 | `claude-1.0` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-1.1` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-1.2` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-1.3` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-instant-1.0` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-instant-1.1` | `claude-haiku-4-5-20251001` |
+| November 6, 2024 | `claude-instant-1.2` | `claude-haiku-4-5-20251001` |
+
+## API parameter deprecations
+
+Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new [API version](https://platform.claude.com/docs/en/api/versioning) can remove it for every model.
+
+| Parameter | Status | Behavior | Recommended replacement |
+| ----- | ----- | ----- | ----- |
+| `temperature`, `top_p`, `top_k` | Removed in [API version `2026-10-21`](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters) | Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and [Claude Mythos Preview](https://anthropic.com/glasswing). | Omit and use [prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) to guide model behavior. |
+
+For migration steps, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
