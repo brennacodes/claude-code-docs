@@ -75,7 +75,9 @@ All `/v1/compliance/*` endpoints share a rate limit of 600 requests per minute f
 
 ## Versioning
 
-Send the `anthropic-version` header on every request; see [API versions](https://platform.claude.com/docs/en/api/versioning) for the available versions.
+You must send the `anthropic-version` header on every request. Set it to an available version, for example, `2026-10-21`; see [API versions](https://platform.claude.com/docs/en/api/versioning) for the list.
+
+If the `anthropic-version` value is empty or is not an available version, every endpoint returns a [400 `invalid_request_error`](https://platform.claude.com/docs/en/manage-claude/compliance-errors#missing-or-invalid-version-header). If a request omits the header, some endpoints return a 400 `invalid_request_error`, and the others process it as version `2023-06-01`. Always send the header, so that the same code works on every endpoint.
 
 ***
 

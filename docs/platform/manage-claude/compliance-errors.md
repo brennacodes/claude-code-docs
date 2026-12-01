@@ -40,7 +40,7 @@ The following table tells you whether to retry. Each section that follows shows 
 
 ## 400 Bad Request
 
-The request was syntactically valid, but the server rejected a parameter or the Compliance API is not enabled for the organization. Fix the cause named in the message and resend. One 400 is different: [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large), which the local session messages endpoint can return for a page of a very large session even when every parameter is valid; its entry says what to do instead of resending.
+The request was syntactically valid, but the server rejected a parameter or a header, or the Compliance API is not enabled for the organization. Fix the cause named in the message and resend. One 400 is different: [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large). The local session messages endpoint can return it for a page of a very large session, even when every parameter is valid. The entry for that error says what to do instead of resending.
 
 ### Compliance API not enabled
 
@@ -53,6 +53,22 @@ Compliance API is not enabled for this organization
 **Cause:** The key is valid, but the Compliance API is not enabled for the organization or parent organization the key belongs to. Every endpoint returns this response until the API is enabled, and again if an administrator turns the API off.
 
 **Fix:** Enable the Compliance API by following [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api), then resend the request.
+
+### Missing or invalid version header
+
+**Type:** `invalid_request_error`
+
+```text wrap
+anthropic-version: header is required
+```
+
+```text wrap
+anthropic-version: "2026-10" is not a valid version
+```
+
+**Cause:** The first message means that the request omits the `anthropic-version` header. Only some endpoints return this message, such as the [Security posture endpoint](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#request). For what the other endpoints do, see [Versioning](https://platform.claude.com/docs/en/manage-claude/compliance-api#versioning). The second message means that the value is empty or is not an available version. Every endpoint returns this message, which repeats the value sent.
+
+**Fix:** On every request, set `anthropic-version` to a version listed in [API versions](https://platform.claude.com/docs/en/api/versioning).
 
 ### Unknown query parameter
 
@@ -328,6 +344,7 @@ Not found
 * **Missing or wrong key:** Send the key in the `x-api-key` header and check that it starts with `sk-ant-api01-` or `sk-ant-admin01-`. See [Which key do you need?](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need) for the key types.
 * **`Not found` on one path while others succeed:** If the header and key are right, check that path against the [Compliance API reference](https://platform.claude.com/docs/en/api/compliance).
 * **Security posture endpoint:** See [Errors in the Security posture results reference](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#handle-errors) instead.
+* **Transparency log endpoints:** With a valid key, a bare `Not found` can mean that there is no log this key can read. See [Errors in the transparency log guide](https://platform.claude.com/docs/en/manage-claude/access-transparency-log#errors).
 * **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) and [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws):** Use the platform’s credentials instead of a key. See [How the Compliance API works](https://platform.claude.com/docs/en/manage-claude/compliance-api#how-the-compliance-api-works).
 
 ### Chat not found
@@ -608,7 +625,7 @@ The delete was not run, and nothing was deleted.
     Common questions about access, scopes, retention, and integration.
   </Card>
 
-  <Card title="Errors" href="https://platform.claude.com/docs/en/api/errors">
+  <Card title="Claude API errors" href="https://platform.claude.com/docs/en/api/errors">
     The platform-wide error catalog and retry semantics.
   </Card>
 </CardGroup>

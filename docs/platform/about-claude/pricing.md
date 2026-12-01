@@ -185,7 +185,7 @@ For more information, see [Data residency](https://platform.claude.com/docs/en/m
 
 ### Fast mode pricing
 
-[Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. It is also available for Claude Opus 4.8, where it is deprecated. Fast mode is in research preview for Claude Opus 5.
+[Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
 
 Fast mode pricing applies across the full context window, including requests over 200k input tokens.
 
@@ -204,7 +204,7 @@ Fast mode for Claude Fable 5.2 is also available on Claude in Microsoft Foundry 
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
-| Claude Opus 5 / Claude Opus 4.8 | $10 USD / MTok | $50 USD / MTok |
+| Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
 Fast mode pricing stacks with other pricing modifiers:
 
@@ -563,7 +563,11 @@ Tokens are pieces of text that models process. How many tokens the same text pro
 
 ### Are there free tiers or trials?
 
-New users receive free credits to test the API. [Email sales](mailto:sales@anthropic.com) for information about extended trials for enterprise evaluation.
+The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
+
+* Buy credits on the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Claude Console. The minimum purchase is $5 USD.
+* If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).
+* If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.
 
 ### How do discounts stack?
 
