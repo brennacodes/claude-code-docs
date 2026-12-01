@@ -393,7 +393,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
 
   	session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
   		Agent: anthropic.BetaSessionNewParamsAgentUnion{
-  			OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  			OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   				ID:      agent.ID,
   				Version: anthropic.Int(agent.Version),
   			},
@@ -923,7 +923,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
   	Agent: anthropic.BetaSessionNewParamsAgentUnion{
-  		OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  		OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   			ID:      agent.ID,
   			Version: anthropic.Int(agent.Version),
   		},
