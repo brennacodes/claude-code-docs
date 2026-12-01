@@ -574,8 +574,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/cli-reference",
       "original_md_url": "https://code.claude.com/docs/en/cli-reference.md",
-      "hash": "da4c034c874ed3f5f36fb007749ef82c586f6c7e04bf9ec3c3d8849fff45a77d",
-      "last_updated": "2026-11-28T21:01:54.313875"
+      "hash": "3d69f8deb7b61573a40af6a191e1f14a337c68fd7ce2f13e33c2f5032031fdee",
+      "last_updated": "2026-12-01T15:02:43.302793"
     },
     "claude-code/cloud-environments.md": {
       "source": "claude-code",
@@ -590,8 +590,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/code-mode",
       "original_md_url": "https://code.claude.com/docs/en/code-mode.md",
-      "hash": "b8d08ce7ef96ef8d1df00fb316d1db01700a72419fdcd9c918f760be090b12ae",
-      "last_updated": "2026-12-01T03:03:50.263460"
+      "hash": "a21aa74e97212103b45f074a31fb9c623a8c9e5a0d12b60918d1837b58c59b02",
+      "last_updated": "2026-12-01T15:02:44.383045"
     },
     "claude-code/code-review.md": {
       "source": "claude-code",
@@ -798,8 +798,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/env-vars",
       "original_md_url": "https://code.claude.com/docs/en/env-vars.md",
-      "hash": "f93e8a3abd3cbd5c535fafc8c9e04f9dd9d43b6e138cc0b8c6beedd709a0f573",
-      "last_updated": "2026-12-01T03:04:04.097907"
+      "hash": "78bc721ea89cf94a84af62d70ef78b26fee9815f825beb50d2475b8c0c26f801",
+      "last_updated": "2026-12-01T15:02:58.572032"
     },
     "claude-code/errors.md": {
       "source": "claude-code",
@@ -1038,8 +1038,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "5cb69a8c51e0503348cc22b017262567c284392409196b27ba6f3d3503087446",
-      "last_updated": "2026-11-28T21:02:25.461597"
+      "hash": "06e368e39fcafb65a69cf034e66b6cd1ccb1fc4125af584fb85f53b1f205ad01",
+      "last_updated": "2026-12-01T15:03:14.921023"
     },
     "claude-code/mcp-quickstart.md": {
       "source": "claude-code",
@@ -7822,8 +7822,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply",
       "original_md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply.md",
-      "hash": "277c39c61099c4dfc9dd67768fcb5cd24df6a1d88c7f198b656a9316757461ed",
-      "last_updated": "2026-11-20T21:10:58.377931"
+      "hash": "bd49b552a2deaf18b307b86d0678ea5fa750a51b44be574531e3527e2fbed650",
+      "last_updated": "2026-12-01T15:11:21.292428"
     },
     "platform/cli-sdks-libraries/cli/authentication.md": {
       "source": "platform",
@@ -8134,8 +8134,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise.md",
-      "hash": "bd616832f6312830722b77e6bdbdbd3ead9cfb642dcf3ca609c85da1862e27ca",
-      "last_updated": "2026-11-30T21:12:38.337017"
+      "hash": "98ca3b82eb0d212fcd3b4bd3bb3540ca02cc3e37c01a586b2ed2897bcdea5fdf",
+      "last_updated": "2026-12-01T15:11:44.166657"
     },
     "platform/manage-claude/cmek-coverage-claude-platform.md": {
       "source": "platform",
@@ -9685,15 +9685,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-01T12:16:24.286661",
-    "fetch_duration_seconds": 748.508423,
+    "last_fetch_completed": "2026-12-01T15:13:38.084725",
+    "fetch_duration_seconds": 693.994214,
     "total_files": 1207,
     "total_successful": 1208,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-01T12:16:24.286685",
+  "last_updated": "2026-12-01T15:13:38.084747",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
