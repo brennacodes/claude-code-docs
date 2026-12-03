@@ -293,8 +293,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/agent-view",
       "original_md_url": "https://code.claude.com/docs/en/agent-view.md",
-      "hash": "f84a39395972d0c181f252cf43c3efff9ad483997df336172a21f392cfe2145e",
-      "last_updated": "2026-12-02T21:02:03.686681"
+      "hash": "ca19f83bd90a8ab737ccd37acc5e372bfe5f2ce4392627a6cac2272680834158",
+      "last_updated": "2026-12-03T03:03:03.026909"
     },
     "claude-code/agents.md": {
       "source": "claude-code",
@@ -574,8 +574,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/cli-reference",
       "original_md_url": "https://code.claude.com/docs/en/cli-reference.md",
-      "hash": "d4a1b2ff5858af6b29c5eef9ea673168fb08b6556270c2b672a521d6e9ae1c27",
-      "last_updated": "2026-12-02T21:02:25.040189"
+      "hash": "b11b3e460a5674fb9f85aaa3c15de3c331b0820e779422425cfc327c34b63f67",
+      "last_updated": "2026-12-03T03:03:21.934431"
     },
     "claude-code/cloud-environments.md": {
       "source": "claude-code",
@@ -654,8 +654,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/commands",
       "original_md_url": "https://code.claude.com/docs/en/commands.md",
-      "hash": "f6f3a75629fc6a5a94a991bf20971da5ef9657b5425b089f9a33af2089ff90bd",
-      "last_updated": "2026-12-02T21:02:30.709560"
+      "hash": "fbde922137c47ea09e3d18ed02370a8f5073d50ba9fa524bcc6fcce30c6dbe24",
+      "last_updated": "2026-12-03T03:03:27.263583"
     },
     "claude-code/common-workflows.md": {
       "source": "claude-code",
@@ -742,8 +742,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/desktop",
       "original_md_url": "https://code.claude.com/docs/en/desktop.md",
-      "hash": "8f3c93902f5a5ba4e97c68b24f62bda3897699d5699377d227f3c64e2a2d3653",
-      "last_updated": "2026-12-03T00:07:52.881965"
+      "hash": "2306289d0352d2f4641195412f323c874cc198d8b250711276455f7b2785a35d",
+      "last_updated": "2026-12-03T03:03:33.133640"
     },
     "claude-code/desktop-ios-simulator.md": {
       "source": "claude-code",
@@ -1110,8 +1110,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/overview",
       "original_md_url": "https://code.claude.com/docs/en/overview.md",
-      "hash": "c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c",
-      "last_updated": "2026-11-25T03:03:48.507222"
+      "hash": "d2160902b6c55f5efed8a85e30b6ab68d072e2f93498f0a66e908bbe4b24f6fc",
+      "last_updated": "2026-12-03T03:03:57.874369"
     },
     "claude-code/permission-modes.md": {
       "source": "claude-code",
@@ -8342,16 +8342,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
-      "hash": "f9cf7879a0c14f3c240a97f7ec4e100dc4dac22e5b381776eca42390a745c6c9",
-      "last_updated": "2026-12-01T21:11:43.654122"
+      "hash": "6e1135f44f6816f982b990a84100d3596bb68e8f3c132e0e511017fe96dd280d",
+      "last_updated": "2026-12-03T03:12:32.135441"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md",
-      "hash": "3d411a140147f439575eb8c61b70967e588228bdbff7d4a64093d9cf834f9781",
-      "last_updated": "2026-12-01T21:11:44.269724"
+      "hash": "df2ee5186f2658bd9c2da158a47b1771fca75c3fb022ef823353854920a4bc78",
+      "last_updated": "2026-12-03T03:12:32.734603"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/faq.md": {
       "source": "platform",
@@ -8422,8 +8422,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console.md",
-      "hash": "0753270320fd94e90d355df956486090f41f5918c78ba36831e3406872d03442",
-      "last_updated": "2026-12-01T00:16:53.311033"
+      "hash": "817653f6fd5ac8a3f2028ebc3ef809ac5dd6817755b805e074f76b1670a4eec0",
+      "last_updated": "2026-12-03T03:12:37.932465"
     },
     "platform/manage-claude/inference-hooks.md": {
       "source": "platform",
@@ -9685,15 +9685,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-03T00:19:17.696619",
-    "fetch_duration_seconds": 735.34561,
+    "last_fetch_completed": "2026-12-03T03:14:10.951023",
+    "fetch_duration_seconds": 687.391011,
     "total_files": 1207,
     "total_successful": 1208,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-03T00:19:17.696634",
+  "last_updated": "2026-12-03T03:14:10.951051",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
