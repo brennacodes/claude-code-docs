@@ -258,7 +258,7 @@ The frame differs from the prompt frame in three ways:
 
 Where `session_id` is set, it is the same on both frames. The tool call frame has its own `request_id`, which is opaque like the prompt frame’s.
 
-The frame holds each call’s arguments, not its result. A result reaches your server only when it is sent back to Claude in a `tool_result` block of a later prompt frame. Some results are replaced by a placeholder.
+The frame holds each call’s arguments, not its result. A result reaches your server only when it is sent back to Claude in a later prompt frame, normally in a `tool_result` block. In Claude Code and Cowork, a result that arrives while Claude works on something else can come in a `text` block of a `user` message instead. Some results are replaced by a placeholder or left out.
 
 ### What `tool_info` tells you
 

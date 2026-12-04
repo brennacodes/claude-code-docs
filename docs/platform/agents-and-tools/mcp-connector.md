@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
 description: Connect to remote MCP servers directly from the Messages API without an MCP client, and allowlist, denylist, or configure individual tools.
 featureMetadata:
   status: beta
-  betaHeader: mcp-client-2026-09-15, mcp-client-2025-11-20
+  betaHeader: mcp-client-2025-11-20
   zdr:
     eligibility: not-eligible
     note: Data retained according to standard policy.
