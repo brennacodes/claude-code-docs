@@ -782,8 +782,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/desktop-wsl",
       "original_md_url": "https://code.claude.com/docs/en/desktop-wsl.md",
-      "hash": "887bdabff86b2c629b88f60e10585116f7c137a5bbe4e0d9ef15191e388a9e1c",
-      "last_updated": "2026-10-23T18:04:28.803363"
+      "hash": "efa04a4e102c09f869992edda1df44811e0f67a190cfdc6019d62bd31045bd81",
+      "last_updated": "2026-12-05T03:03:00.584110"
     },
     "claude-code/devcontainer.md": {
       "source": "claude-code",
@@ -8382,24 +8382,24 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
-      "hash": "0829ea02486b6082daaae74c05c6c2035fa442aba88e19a0d43aa324b8e7d55d",
-      "last_updated": "2026-12-03T15:12:50.682006"
+      "hash": "ec8d4cac910701691a66329e79e79715079bf71bb70b60523e17831dfae72f67",
+      "last_updated": "2026-12-05T03:12:33.350406"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md",
-      "hash": "575a62c2a7b5bb63171ad37fd738f671d10714e2afd3af96bae3cad3c0f3bfba",
-      "last_updated": "2026-12-03T15:12:51.354588"
+      "hash": "77d7f3c29b3704f2270de6a2905478404574a257ef1dd7e32590244e497298ee",
+      "last_updated": "2026-12-05T03:12:33.999013"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/faq.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq.md",
-      "hash": "9d57e8ee72c0451cf777508523cb783396dc347ac6964da97d2725d6287f93c1",
-      "last_updated": "2026-12-03T15:12:52.012238"
+      "hash": "193948b858b9b9a45fe6b855b842f975e750a7079e4c66bda92a94eb9d7259d4",
+      "last_updated": "2026-12-05T03:12:34.642517"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/flagged-cases.md": {
       "source": "platform",
@@ -9222,8 +9222,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions.md",
-      "hash": "351ba5597602377f16cf4c9711261d3c6bcbbdabd84217a0399c92f01f660b4e",
-      "last_updated": "2026-12-03T21:13:34.357745"
+      "hash": "e2d1c84f6dd3efece67e3f90d69f61d763da51d788b7cfab8c6889567719663f",
+      "last_updated": "2026-12-05T03:13:39.406296"
     },
     "platform/managed-agents/vaults.md": {
       "source": "platform",
@@ -9733,15 +9733,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-05T00:17:12.270762",
-    "fetch_duration_seconds": 757.875931,
+    "last_fetch_completed": "2026-12-05T03:14:16.759637",
+    "fetch_duration_seconds": 730.673806,
     "total_files": 1213,
     "total_successful": 1214,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-05T00:17:12.270785",
+  "last_updated": "2026-12-05T03:14:16.759663",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
