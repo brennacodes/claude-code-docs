@@ -13,8 +13,8 @@ description: Build with Claude models through the Messages API or Claude Managed
     Quickstart
   </HomeQuickChip>
 
-  <HomeQuickChip icon="CodeBrackets" href="https://platform.claude.com/docs/en/api/overview">
-    API reference
+  <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
+    Get API key
   </HomeQuickChip>
 
   <HomePrompt icon="Agent" title="Automate work" short="Automate" project="/claude-api in this project, add an agent that triages our support queue nightly. Ask me what you need to know first." fresh="/claude-api build an agent that triages our support queue nightly. Start a new project for it." explain="Explain how I’d use the Claude API to build an agent that triages our support queue nightly" />
@@ -295,7 +295,7 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## Use Claude on your cloud
 
-  Use Claude through the cloud account and billing you already have.
+  Keep the account and billing you already have.
 
   * [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock): Operated by AWS, inside the AWS security boundary.
   * [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws): Operated by Anthropic and billed through AWS Marketplace.

@@ -38,7 +38,7 @@ featureMetadata:
   Workload authorization grants are in beta and available by request. [Request access](https://claude.com/form/workload-authorization-grants) for your organization.
 </Note>
 
-Workload authorization grants (WAG) are part of agent identity in Claude Managed Agents. They let an agent access an MCP server under its own service account, not as you. There’s no token or secret for you to create, store, or rotate. WAG is based on the [Workload Authorization Grant draft specification](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
+Workload authorization grants (WAG) are part of agent identity in Claude Managed Agents. They let an agent access an MCP server under its own identity, not as you. There’s no token or secret for you to create, store, or rotate. WAG is based on the [Workload Authorization Grant draft specification](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
 
 Use WAG when an agent doesn’t act for any one user, such as an agent that triages all new support tickets. In contrast, if an agent acts for a specific user, such as to read their email, store that user’s token instead (see [Authenticate with vaults](https://platform.claude.com/docs/en/managed-agents/vaults)).
 
