@@ -798,8 +798,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/env-vars",
       "original_md_url": "https://code.claude.com/docs/en/env-vars.md",
-      "hash": "2fd7f56a7bca32df91b15aa7a4327543551790f3bea81c2f55cc1a5c7a4cc4ba",
-      "last_updated": "2026-12-08T00:05:21.996568"
+      "hash": "f9fe6e6f583399ec691f7461bdacb3aa8673c79a57bd3e9174a7ef9f3683304c",
+      "last_updated": "2026-12-08T03:03:35.979115"
     },
     "claude-code/errors.md": {
       "source": "claude-code",
@@ -942,8 +942,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/how-claude-code-works",
       "original_md_url": "https://code.claude.com/docs/en/how-claude-code-works.md",
-      "hash": "281ca94a2feaf8773f8df0ab9b7c9323f5ac766310dded77a7084333eb9a0f29",
-      "last_updated": "2026-12-02T21:02:51.802327"
+      "hash": "dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7",
+      "last_updated": "2026-12-08T03:03:45.896292"
     },
     "claude-code/interactive-mode.md": {
       "source": "claude-code",
@@ -1006,8 +1006,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/llm-gateway-protocol",
       "original_md_url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-      "hash": "cd45264f75b77c2eb7cdf6b504e35b12d3d354a33351c2d292b35dcb9e48f60a",
-      "last_updated": "2026-12-08T00:05:36.028650"
+      "hash": "3db2671fb77eb18b5dd40b6bf3b60346349b6bfb2a3c795ae7747b681bfe06ff",
+      "last_updated": "2026-12-08T03:03:50.275357"
     },
     "claude-code/llm-gateway-rollout.md": {
       "source": "claude-code",
@@ -1086,8 +1086,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/monitoring-usage",
       "original_md_url": "https://code.claude.com/docs/en/monitoring-usage.md",
-      "hash": "8b6e7ea148cb231b8f7fa3073fec708c59597bf018586acc4d291c79044fbb7c",
-      "last_updated": "2026-12-07T21:02:37.762794"
+      "hash": "3891a894f7d16492872b7a7e17fcd47d679c30d57f2f17e8a57a26f9b012daeb",
+      "last_updated": "2026-12-08T03:03:55.779505"
     },
     "claude-code/network-config.md": {
       "source": "claude-code",
@@ -1582,8 +1582,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/settings",
       "original_md_url": "https://code.claude.com/docs/en/settings.md",
-      "hash": "cad06e15f5fdf90a0104b7a79c388777c638bbbbba20832d2944e5762957345c",
-      "last_updated": "2026-12-03T09:03:45.155160"
+      "hash": "4eb44d9ef6f5a3299d538e3369050516fbbfdf9a97425501d62519fcae304be7",
+      "last_updated": "2026-12-08T03:04:29.783598"
     },
     "claude-code/settings-example.md": {
       "source": "claude-code",
@@ -9733,15 +9733,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-08T00:15:53.577531",
-    "fetch_duration_seconds": 685.39837,
+    "last_fetch_completed": "2026-12-08T03:15:17.133040",
+    "fetch_duration_seconds": 756.081247,
     "total_files": 1213,
     "total_successful": 1214,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-08T00:15:53.577546",
+  "last_updated": "2026-12-08T03:15:17.133070",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
