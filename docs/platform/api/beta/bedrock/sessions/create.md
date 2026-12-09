@@ -115,6 +115,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
