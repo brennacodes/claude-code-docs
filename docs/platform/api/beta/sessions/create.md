@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/create
 
 # Create Session
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/create.md) of this page.
+
 **POST** `/v1/sessions`
 
 Create Session

@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/delete
 
 # Delete Session
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/delete.md) of this page.
+
 **DELETE** `/v1/sessions/{session_id}`
 
 Delete Session

@@ -343,7 +343,7 @@ To set up workspaces, follow these steps:
   </Step>
 
   <Step title="Turn on 30-day retention">
-    This step is only for organizations with a [Legacy ZDR arrangement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). In other organizations, workspaces already have standard data retention, so skip this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console.
+    This step is only for organizations with a [Legacy ZDR arrangement](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). In other organizations, workspaces have standard data retention, and accepting the terms doesn’t change that. Contact your account team to get ZDR, and then return to this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console.
 
     Have an organization admin [turn on 30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) for the workspace that serves end customers who aren’t eligible.
   </Step>

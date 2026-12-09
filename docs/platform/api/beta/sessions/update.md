@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/update
 
 # Update Session
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/update.md) of this page.
+
 **POST** `/v1/sessions/{session_id}`
 
 Update Session

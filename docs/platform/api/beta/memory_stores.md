@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores
 
 # Memory Stores
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores.md) of this page.
+
 ## Create a Memory Store
 
 **POST** `/v1/memory_stores`

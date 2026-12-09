@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
 
 # List Agent Versions
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/agents/versions/list.md) of this page.
+
 **GET** `/v1/agents/{agent_id}/versions`
 
 List Agent Versions

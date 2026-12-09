@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/threads/retrieve
 
 # Get Session Thread
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/threads/retrieve.md) of this page.
+
 **GET** `/v1/sessions/{session_id}/threads/{thread_id}`
 
 Get Session Thread

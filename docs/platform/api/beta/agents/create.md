@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/agents/create
 
 # Create Agent
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/agents/create.md) of this page.
+
 **POST** `/v1/agents`
 
 Create Agent

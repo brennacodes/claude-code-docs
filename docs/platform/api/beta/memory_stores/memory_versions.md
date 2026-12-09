@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions
 
 # Memory Versions
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memory_versions.md) of this page.
+
 ## List Memory Versions
 
 **GET** `/v1/memory_stores/{memory_store_id}/memory_versions`

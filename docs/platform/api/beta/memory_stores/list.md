@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/list
 
 # List Memory Stores
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/list.md) of this page.
+
 **GET** `/v1/memory_stores`
 
 List Memory Stores

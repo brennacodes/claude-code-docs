@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/agents/update
 
 # Update Agent
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/agents/update.md) of this page.
+
 **POST** `/v1/agents/{agent_id}`
 
 Update Agent

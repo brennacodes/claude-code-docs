@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/archive
 
 # Archive Session
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/archive.md) of this page.
+
 **POST** `/v1/sessions/{session_id}/archive`
 
 Archive Session

@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/events
 
 # Events
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/events.md) of this page.
+
 ## List Events
 
 **GET** `/v1/sessions/{session_id}/events`

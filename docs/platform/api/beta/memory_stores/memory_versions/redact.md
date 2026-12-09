@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/
 
 # Redact a Memory Version
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/redact.md) of this page.
+
 **POST** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
 
 Redact a Memory Version

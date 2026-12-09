@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/retriev
 
 # Retrieve a Memory
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memories/retrieve.md) of this page.
+
 **GET** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
 
 Retrieve a Memory

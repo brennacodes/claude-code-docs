@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/list
 
 # List Sessions
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/list.md) of this page.
+
 **GET** `/v1/sessions`
 
 List Sessions

@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/agents/list
 
 # List Agents
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/agents/list.md) of this page.
+
 **GET** `/v1/agents`
 
 List Agents

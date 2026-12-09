@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/retrieve
 
 # Get Session
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/retrieve.md) of this page.
+
 **GET** `/v1/sessions/{session_id}`
 
 Get Session

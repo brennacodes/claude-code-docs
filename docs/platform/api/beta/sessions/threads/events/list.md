@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events/list
 
 # List Session Thread Events
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/threads/events/list.md) of this page.
+
 **GET** `/v1/sessions/{session_id}/threads/{thread_id}/events`
 
 List Session Thread Events

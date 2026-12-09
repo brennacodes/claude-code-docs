@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
 
 # Update a Memory Store
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/update.md) of this page.
+
 **POST** `/v1/memory_stores/{memory_store_id}`
 
 Update a Memory Store

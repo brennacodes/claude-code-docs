@@ -5,6 +5,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
 
 # Send Events
 
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/events/send.md) of this page.
+
 **POST** `/v1/sessions/{session_id}/events`
 
 Send Events
