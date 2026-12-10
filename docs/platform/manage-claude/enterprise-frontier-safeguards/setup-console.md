@@ -111,6 +111,19 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 ### Accept the terms
 
+The Verification Portal can ask how your company uses your organization and other organizations linked to it. It asks before you accept the terms. Your answer can take effect immediately:
+
+* **Internal use:** Only your team uses Claude, such as for coding help.
+* **Customer use:** People outside your business use your product or service, even if it’s free or your end users cannot prompt the model. Switching to **Customer use** ends access that’s only for internal use and can block some requests.
+
+<Warning>
+  You can’t switch from **Customer use** back to **Internal use** yourself. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+</Warning>
+
+Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
+
+If one organization has both uses, choose **Customer use**. Then, move internal traffic to a separate **Internal use** organization, which the portal can create or link for you.
+
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, sign in to the [Verification Portal](https://portal.anthropic.com), select your organization, and click **Accept terms**.
 
 Ask your Anthropic account team for access if you can’t sign in to the Verification Portal or don’t see **Accept terms** there either. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).

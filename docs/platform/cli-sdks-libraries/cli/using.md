@@ -4,7 +4,7 @@ url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using
 description: Command structure, output formats, GJSON transforms, request bodies, and debugging for the ant CLI.
 ---
 
-This page covers the `ant` CLI’s input and output mechanics that apply across every endpoint. To install and authenticate, see the [Quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart). To chain commands and version-control resources, see [CLI scripting and automation](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting).
+This page covers the `ant` CLI’s input and output mechanics that apply across every endpoint. To install and authenticate, see the [CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart). To chain commands and version-control resources, see [CLI scripting and automation](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting).
 
 ## Command structure
 
@@ -38,6 +38,7 @@ ant beta:sessions:events list --session-id session_01...
 | `--base-url` | Override the API base URL |
 | `--workspace-id` | Workspace ID (`wrkspc_...`) to send as the `anthropic-workspace-id` header, for [API keys scoped to the organization](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace). Same as setting `ANTHROPIC_WORKSPACE_ID`. [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) commands take their own `--workspace-id`, which names the workspace they manage. |
 | `--debug` | Print full HTTP request and response to stderr |
+| `--color`, `--no-color` | Turn colored output on or off. By default, standard output is colored only when it goes to a terminal. Either flag overrides the `NO_COLOR` environment variable, but not `FORCE_COLOR`. |
 | `--format-error`, `--transform-error` | Same as `--format` and `--transform` but applied to [error responses](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting#inspect-errors) |
 | `--google-cloud-*` | Settings for [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Use them instead of `--workspace-id` and `--base-url`. The flags are `--google-cloud-project`, `--google-cloud-workspace-id`, `--google-cloud-location`, and `--google-cloud-base-url`. For defaults and environment variables, see that page’s [Project, location, and workspace resolution](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution) section. |
 

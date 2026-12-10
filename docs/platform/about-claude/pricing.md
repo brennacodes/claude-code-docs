@@ -510,7 +510,7 @@ If prompt caching is active and 40,000 of the input tokens are cache reads:
 
 When building agents with Claude:
 
-1. **Use appropriate models:** Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning.
+1. **Use appropriate models:** Start with Claude Opus 5.5 for most workloads. Then, try a lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level, Claude Sonnet 5.5, or Claude Haiku 5.5, and compare cost per completed task. See [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence).
 2. **Implement prompt caching:** Reduce costs for repeated context.
 3. **Batch operations:** Use the Batch API for non-time-sensitive tasks.
 4. **Monitor usage patterns:** Track token consumption to identify optimization opportunities.

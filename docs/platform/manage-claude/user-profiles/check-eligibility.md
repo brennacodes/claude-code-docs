@@ -563,7 +563,7 @@ The response shows the mark in `policy_attestations`. To read it later, retrieve
 
 | Status | What it means |
 | ----- | ----- |
-| `400` | The beta header is missing, the ID isn’t a published version, or your organization doesn’t have access to the list. Or, you sent the `policy` value, but your organization has to name a list version. A test organization also gets a `400`. |
+| `400` | The beta header is missing, the ID isn’t a published version or is a [retired one](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version), or your organization doesn’t have access to the list. Or, you sent the `policy` value, but your organization has to name a list version. A test organization also gets a `400`. |
 | `403` | The credential lacks the role, or your organization can’t mark end customers. For the second case, check the same things as for a [404 error on the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
 | `503` | Anthropic couldn’t check your access. Try again. |
 
@@ -579,7 +579,9 @@ End users are the people outside your company who use your product or service. I
 
 Anthropic can add companies to the list and remove them, and each change is a new version. To find out whether there is one, repeat the first request in [Download the list with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). Then, compare the ID with the one you hold. When the ID changes, download the new file and use it for end customers you haven’t marked yet.
 
-A new version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise. If the end customer should no longer have ZDR, [remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+Anthropic can also retire a version. If you send a retired version’s ID to mark an end customer, the request returns a `400` error. Match the end customer against the newest version and mark them with that version’s ID.
+
+A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible unless Anthropic tells you otherwise. This holds even if they come off the list. If the end customer should no longer have ZDR, [remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
 
 ### If you need to remove a mark
 
