@@ -211,7 +211,7 @@ A key that you create in claude.ai is for your organization only. For a key that
   </Step>
 
   <Step title="Open API settings">
-    Sign in to claude.ai and open your organization’s [API settings](https://claude.ai/admin-settings/api-access), at **Organization settings** > **API**. Find the **Keys** section.
+    Sign in to claude.ai and open the [API settings](https://claude.ai/admin-settings/api-access) page (**API** under **Organization settings**). Find the **Keys** section.
   </Step>
 
   <Step title="Name the key and select its scopes">
@@ -261,4 +261,4 @@ An Enterprise Admin API key doesn’t expire. To replace a key of either kind, f
 3. **Delete the old key.** Where you delete it depends on its kind:
 
    * **Console Admin API key:** Delete it on the [Admin keys](https://platform.claude.com/keys/admin-keys) page in the Claude Console.
-   * **Enterprise Admin API key:** Delete it in your organization’s [API settings](https://claude.ai/admin-settings/api-access) in claude.ai, at **Organization settings** > **API**.
+   * **Enterprise Admin API key:** Delete it on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**).

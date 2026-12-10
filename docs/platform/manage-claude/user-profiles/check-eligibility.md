@@ -331,6 +331,8 @@ For end customers who don’t match, [apply any criteria that Anthropic approved
 
 For the models that your terms cover, send requests for eligible end customers through a [workspace](https://platform.claude.com/docs/en/manage-claude/workspaces) with ZDR. Send requests for end customers who aren’t eligible through a separate workspace with [30-day retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
+If an eligible end customer serves Claude to their own customers, only their internal use can get ZDR. Send their other requests through the workspace with 30-day retention.
+
 Accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
 
 A workspace that you create for this doesn’t copy settings from your other workspaces. Before you send requests through it, check its [data residency settings](https://platform.claude.com/docs/en/manage-claude/data-residency#workspace-level-restrictions) if you use US-only inference. Also check its [spend and rate limits](https://platform.claude.com/docs/en/manage-claude/workspaces#setting-workspace-limits).
