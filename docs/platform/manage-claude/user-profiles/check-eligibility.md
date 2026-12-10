@@ -18,6 +18,14 @@ You need the following:
 * **To mark end customers, a user profile for each one:** See [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
 * **Credentials:** On your own machine, use [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication). For a workload, use a [workload identity federation token](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation#set-up-federation) with the `workspace:developer` scope. The credential needs the [developer role or higher](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
 
+To have Claude Code write the code for this check, run `claude update`. Then, run this prompt in the repository that builds your requests. It doesn’t work when Claude Code runs through a cloud platform or a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) or when telemetry is off. Don’t paste end-customer names or the list into Claude Code.
+
+Let Claude Code write the code for the eligibility check
+
+```text
+/claude-api customer-zdr-eligibility
+```
+
 ## Check against the criteria
 
 This section is for platforms whose eligibility criteria Anthropic has already approved in writing. If you don’t have approved criteria, use the list: see [Get the list](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-the-list).

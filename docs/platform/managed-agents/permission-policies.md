@@ -1077,7 +1077,9 @@ The following example sets `auto` as the default for the agent toolset and for t
   ```
 </CodeGroup>
 
-What you post in `user.message` events counts as your intent, and it can lead the server to allow a call it would otherwise deny. The server does not read intent from a tool result, a fetched webpage, an MCP server’s response, or a message between [session threads](https://platform.claude.com/docs/en/managed-agents/session-threads#tool-permissions-and-custom-tools). The server evaluates some calls as high-risk no matter who asks. If you relay untrusted end-user input in `user.message` events, the server reads that input as your intent too, and it can get a call allowed. Configure `always_ask` on the tools you would not let that end user run without review.
+What you post in `user.message` events counts as your intent, and it can lead the server to allow a call it would otherwise deny. The server doesn’t count a tool result, a fetched webpage, an MCP server’s response, or a message between [session threads](https://platform.claude.com/docs/en/managed-agents/session-threads#tool-permissions-and-custom-tools) as your intent. The server can still read them as part of the session, and what they say can influence a later decision. The server evaluates some calls as high-risk no matter who asks.
+
+Untrusted end-user input that you relay in `user.message` events also counts as your intent, so it can lead the server to allow a call. Configure `always_ask` on the tools you would not let that end user run without review.
 
 If a `user.message` event sets a condition for a call, a tool result can still count as evidence that the condition is met. A false result can lead the server to allow the call.
 
