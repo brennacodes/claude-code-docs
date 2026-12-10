@@ -1142,8 +1142,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/plugin-evals",
       "original_md_url": "https://code.claude.com/docs/en/plugin-evals.md",
-      "hash": "af4454593d0c13b5ee94a0798365d3655858092ee320eda1f073333e1688fd3e",
-      "last_updated": "2026-12-10T00:07:02.329260"
+      "hash": "72b135bf1d33f4f2a18b3720348c1027692e6a9e8cb610ef1fb689a3b1583a6a",
+      "last_updated": "2026-12-10T09:03:04.702684"
     },
     "claude-code/plugins__anthropic-marketplaces.md": {
       "source": "claude-code",
@@ -10621,15 +10621,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-10T06:17:19.112987",
-    "fetch_duration_seconds": 817.641715,
+    "last_fetch_completed": "2026-12-10T09:15:56.156297",
+    "fetch_duration_seconds": 848.56664,
     "total_files": 1324,
     "total_successful": 1325,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-10T06:17:19.113011",
+  "last_updated": "2026-12-10T09:15:56.156322",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
