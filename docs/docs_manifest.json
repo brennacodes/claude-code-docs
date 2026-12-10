@@ -8382,8 +8382,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
-      "hash": "f842783a5c7750978eede138d3838d15da9107591f6106e9e4c7b7f3011375c7",
-      "last_updated": "2026-12-01T18:12:37.876899"
+      "hash": "2ab97025031c47256231845d8018fa8243dd23c0283b7b0f2da2830c9dd16ab2",
+      "last_updated": "2026-12-10T15:11:58.749948"
     },
     "platform/build-with-claude/skills-guide.md": {
       "source": "platform",
@@ -10621,15 +10621,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-10T12:17:24.887898",
-    "fetch_duration_seconds": 824.954797,
+    "last_fetch_completed": "2026-12-10T15:14:49.096522",
+    "fetch_duration_seconds": 784.811787,
     "total_files": 1324,
     "total_successful": 1325,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-10T12:17:24.887921",
+  "last_updated": "2026-12-10T15:14:49.096550",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
