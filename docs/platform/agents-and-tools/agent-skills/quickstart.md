@@ -53,7 +53,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -128,7 +128,7 @@ To run the CLI examples, install the CLI:
   </Tab>
 
   <Tab title="go install">
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

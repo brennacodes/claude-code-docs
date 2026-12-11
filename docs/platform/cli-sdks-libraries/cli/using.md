@@ -29,7 +29,7 @@ ant beta:sessions:events list --session-id session_01...
 
 | Flag | Description |
 | ----- | ----- |
-| `--profile` | Named profile to use for this command (equivalent to setting `ANTHROPIC_PROFILE`). See [Switch between workspaces](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#switch-between-workspaces). |
+| `--profile` | Named profile to use for this command. With the [latest version of `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#installation), it takes precedence over `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. See [Switch between workspaces](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#switch-between-workspaces) in CLI authentication options. |
 | `--api-key-stdin` | Read the API key from standard input. The flag reads all of standard input, so pass the request body with [flags](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#flags). |
 | `--auth-token-stdin` | Read the bearer token from standard input. The flag reads all of standard input, so pass the request body with [flags](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#flags). |
 | `--format` | Output format: `auto`, `json`, `jsonl`, `yaml`, `pretty`, `raw`, `explore` |
@@ -56,7 +56,7 @@ id: claude-opus-5-5
 ...
 ```
 
-List endpoints auto-paginate. In the default formats each item is written separately (one compact JSON object on each line in `jsonl` mode, a stream of YAML documents in `yaml` mode), which streams cleanly into `head`, `grep`, and `--transform` filters.
+List endpoints auto-paginate. To parse list output in a script, use `--format jsonl`. Each item is one line of JSON, so `head` and `grep` return whole items. With `--format yaml`, a list’s items or a stream’s events form one YAML list that a YAML parser can read. With `--format yaml --raw-output`, strings that `--transform` selects print as plain lines instead.
 
 ### Interactive explorer
 
@@ -79,6 +79,11 @@ ant beta:agents list --transform "{id,name,model}" --format jsonl
 {"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
 {"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
 ```
+
+What happens when the expression matches nothing depends on what it runs against:
+
+* **A response body:** The command fails. It prints an error and the body to stderr, prints nothing to stdout, and exits with code 1. The CLI has already sent the request, so a command that creates or changes a resource still does so. This case covers a command that returns one resource and a list command with `--format raw`.
+* **Each item of a list or a stream:** The item prints in full, and the command doesn’t fail.
 
 ### Extract a scalar
 
@@ -122,11 +127,11 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe a JSON or YAML document to stdin to supply the full request body. Fields from stdin are merged with flags, with flags taking precedence. Here `version` is the optimistic-locking token returned by an earlier `retrieve`, and `$AGENT_ID` was captured as in [Extract a scalar](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#extract-a-scalar):
+Pipe a JSON or YAML document to stdin to supply the full request body. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. In this example, `version` is the optimistic-locking token that an earlier `retrieve` returned:
 
 ```bash
 echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id "$AGENT_ID"
+  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
 ```
 
 Heredocs work the same way and are convenient for multiline YAML. Quote the delimiter (as in `<<'YAML'`) to disable variable expansion inside the body.
@@ -191,6 +196,8 @@ X-Environment: staging" ant models list
 To see the headers that a command sends, run it with the [`--debug` flag](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#debugging).
 
 The CLI sends your API key in the [`Authorization` header](https://platform.claude.com/docs/en/api/migration-2026-10-21#sdk-authorization-bearer). If a proxy or gateway requires the key in `X-Api-Key`, add the line `X-Api-Key: <key>` to `ANTHROPIC_CUSTOM_HEADERS`. Then, unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` so that the CLI doesn’t also send `Authorization`.
+
+With `--profile`, requests ignore `ANTHROPIC_BASE_URL` and any `Authorization` or `X-Api-Key` line in `ANTHROPIC_CUSTOM_HEADERS` unless you pipe a key or token to the command. Name the proxy or gateway with `--base-url` or the profile’s `base_url`. For the other rules, see [Switch between workspaces](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#switch-between-workspaces) in CLI authentication options.
 
 If you export `ANTHROPIC_CUSTOM_HEADERS`, other programs in the same terminal that read it send those headers too. These include Claude Code and programs that use the SDK.
 
