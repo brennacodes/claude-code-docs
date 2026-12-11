@@ -7,7 +7,7 @@ description: Install and configure the Anthropic Go SDK with context-based cance
 The Anthropic Go library provides convenient access to the Claude API from applications written in Go.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers Go-specific SDK features and configuration.
+  This page covers what’s specific to the Go SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [Go API Reference](https://platform.claude.com/docs/en/api/go).
 </Info>
 
 ## Installation
@@ -156,85 +156,141 @@ For authentication options, including Workload Identity Federation, see [Authent
 
   <Accordion title="Tool calling">
     ```go
-    messages := []anthropic.MessageParam{
-    	anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
-    }
+    package main
 
-    toolParams := []anthropic.ToolParam{
-    	{
-    		Name:        "get_coordinates",
-    		Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
-    		InputSchema: GetCoordinatesInputSchema,
-    	},
-    }
-    tools := make([]anthropic.ToolUnionParam, len(toolParams))
-    for i, toolParam := range toolParams {
-    	tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
-    }
+    import (
+    	"context"
+    	"encoding/json"
+    	"fmt"
 
-    for {
-    	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
-    		MaxTokens: 1024,
-    		Messages:  messages,
-    		Tools:     tools,
-    	})
+    	"github.com/anthropics/anthropic-sdk-go/v2"
+    	"github.com/invopop/jsonschema"
+    )
 
-    	if err != nil {
-    		panic(err)
+    func main() {
+    	client := anthropic.NewClient()
+
+    	content := "Where is San Francisco?"
+
+    	println("[user]: " + content)
+
+    	messages := []anthropic.MessageParam{
+    		anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
     	}
 
-    	print(color("[assistant]: "))
-    	for _, block := range message.Content {
-    		switch block := block.AsAny().(type) {
-    		case anthropic.TextBlock:
-    			println(block.Text)
-    			println()
-    		case anthropic.ToolUseBlock:
-    			inputJSON, _ := json.Marshal(block.Input)
-    			println(block.Name + ": " + string(inputJSON))
-    			println()
+    	toolParams := []anthropic.ToolParam{
+    		{
+    			Name:        "get_coordinates",
+    			Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
+    			InputSchema: GetCoordinatesInputSchema,
+    		},
+    	}
+    	tools := make([]anthropic.ToolUnionParam, len(toolParams))
+    	for i, toolParam := range toolParams {
+    		tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
+    	}
+
+    	for {
+    		message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+    			Model:     anthropic.ModelClaudeOpus5_5,
+    			MaxTokens: 1024,
+    			Messages:  messages,
+    			Tools:     tools,
+    		})
+
+    		if err != nil {
+    			panic(err)
     		}
-    	}
 
-    	messages = append(messages, message.ToParam())
-    	toolResults := []anthropic.ContentBlockParamUnion{}
+    		print(color("[assistant]: "))
+    		for _, block := range message.Content {
+    			switch block := block.AsAny().(type) {
+    			case anthropic.TextBlock:
+    				println(block.Text)
+    				println()
+    			case anthropic.ToolUseBlock:
+    				inputJSON, _ := json.Marshal(block.Input)
+    				println(block.Name + ": " + string(inputJSON))
+    				println()
+    			}
+    		}
 
-    	for _, block := range message.Content {
-    		switch variant := block.AsAny().(type) {
-    		case anthropic.ToolUseBlock:
-    			print(color("[user (" + block.Name + ")]: "))
+    		messages = append(messages, message.ToParam())
+    		toolResults := []anthropic.ContentBlockParamUnion{}
 
-    			var response interface{}
-    			switch block.Name {
-    			case "get_coordinates":
-    				var input struct {
-    					Location string `json:"location"`
+    		for _, block := range message.Content {
+    			switch variant := block.AsAny().(type) {
+    			case anthropic.ToolUseBlock:
+    				print(color("[user (" + block.Name + ")]: "))
+
+    				var response interface{}
+    				switch block.Name {
+    				case "get_coordinates":
+    					var input struct {
+    						Location string `json:"location"`
+    					}
+
+    					err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    					if err != nil {
+    						panic(err)
+    					}
+
+    					response = GetCoordinates(input.Location)
     				}
 
-    				err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    				b, err := json.Marshal(response)
     				if err != nil {
     					panic(err)
     				}
 
-    				response = GetCoordinates(input.Location)
+    				println(string(b))
+
+    				toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     			}
 
-    			b, err := json.Marshal(response)
-    			if err != nil {
-    				panic(err)
-    			}
-
-    			println(string(b))
-
-    			toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     		}
+    		if len(toolResults) == 0 {
+    			break
+    		}
+    		messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	}
+    }
 
+    type GetCoordinatesInput struct {
+    	Location string `json:"location" jsonschema_description:"The location to look up."`
+    }
+
+    var GetCoordinatesInputSchema = GenerateSchema[GetCoordinatesInput]()
+
+    type GetCoordinateResponse struct {
+    	Long float64 `json:"long"`
+    	Lat  float64 `json:"lat"`
+    }
+
+    func GetCoordinates(location string) GetCoordinateResponse {
+    	return GetCoordinateResponse{
+    		Long: -122.4194,
+    		Lat:  37.7749,
     	}
-    	if len(toolResults) == 0 {
-    		break
+    }
+
+    func GenerateSchema[T any]() anthropic.ToolInputSchemaParam {
+    	reflector := jsonschema.Reflector{
+    		AllowAdditionalProperties: false,
+    		DoNotReference:            true,
     	}
-    	messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	var v T
+
+    	schema := reflector.Reflect(v)
+
+    	return anthropic.ToolInputSchemaParam{
+    		Properties: schema.Properties,
+    		Required:   schema.Required,
+    	}
+    }
+
+    func color(s string) string {
+    	return fmt.Sprintf("\033[1;%sm%s\033[0m", "33", s)
     }
     ```
   </Accordion>
@@ -470,13 +526,13 @@ if err != nil {
 		println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
 		println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
 	}
-	panic(err.Error()) // POST "/v1/messages": 400 Bad Request (Request-ID: req_xxx) { ... }
+	panic(err.Error()) // For an error status, the text includes the status code and any request ID
 }
 ```
 
 To branch on the error code and the HTTP status, see [Handle errors](https://platform.claude.com/docs/en/api/handle-errors).
 
-When other errors occur, they are returned unwrapped; for example, if HTTP transport fails, you might receive `*url.Error` wrapping `*net.OpError`.
+Errors that don’t come from the API have other types. For example, if the SDK can’t connect, use `errors.As` to find a `*url.Error`, which might wrap a `*net.OpError`.
 
 ## Retries
 
@@ -762,5 +818,5 @@ Your feedback is welcome; open an [issue](https://github.com/anthropics/anthropi
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-go)
 * [Go package documentation](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [Go API Reference](https://platform.claude.com/docs/en/api/go)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)

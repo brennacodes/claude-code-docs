@@ -7,7 +7,7 @@ description: Install and configure the Anthropic C# SDK for .NET applications wi
 The Anthropic C# SDK provides convenient access to the Claude API from applications written in C#.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers C#-specific SDK features and configuration.
+  This page covers what’s specific to the C# SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [C# API Reference](https://platform.claude.com/docs/en/api/csharp).
 </Info>
 
 <Warning>
@@ -437,5 +437,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-csharp)
 * [NuGet package](https://www.nuget.org/packages/Anthropic)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [C# API Reference](https://platform.claude.com/docs/en/api/csharp)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)

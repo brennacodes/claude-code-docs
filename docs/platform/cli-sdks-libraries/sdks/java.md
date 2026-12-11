@@ -7,7 +7,7 @@ description: Install and configure the Anthropic Java SDK with builder patterns 
 The Anthropic Java SDK provides convenient access to the Claude API from applications written in Java. It uses the builder pattern for creating requests and supports both synchronous and asynchronous operations.
 
 <Info>
-  For API feature documentation with code examples, see the [API overview](https://platform.claude.com/docs/en/api/overview). This page covers Java-specific SDK features and configuration.
+  This page covers what’s specific to the Java SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [Java API Reference](https://platform.claude.com/docs/en/api/java).
 </Info>
 
 ## Installation
@@ -88,6 +88,9 @@ MessageCreateParams params = MessageCreateParams.builder()
     .build();
 
 Message message = client.messages().create(params);
+
+message.content().forEach(contentBlock ->
+    contentBlock.text().ifPresent(textBlock -> IO.println(textBlock.text())));
 ```
 
 ## Client configuration
@@ -708,8 +711,6 @@ A stream that has started fails after 5 minutes with no data. To change that lim
 
 Avoid setting a large `maxTokens` value without using streaming. Some networks might drop idle connections after a certain period of time, which can cause the request to fail or [time out](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#timeouts) without receiving a response from Anthropic. The SDK periodically pings the API to keep the connection alive and reduce the impact of these networks.
 
-The SDK throws an error if a non-streaming request is expected to take longer than 10 minutes. Using a [streaming method](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#streaming) or [overriding the timeout](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#timeouts) at the client or request level disables the error.
-
 ## Pagination
 
 The SDK provides convenient ways to access paginated results either one page at a time or item-by-item across all pages.
@@ -971,21 +972,20 @@ To access a property’s raw JSON value, call its `_` prefixed method:
 
 ```java
 import com.anthropic.core.JsonField;
-import com.anthropic.models.messages.StopReason;
 
-JsonField<StopReason> stopReason = client.messages().create(params)._stopReason();
+JsonField<String> id = client.messages().create(params)._id();
 
-if (stopReason.isMissing()) {
+if (id.isMissing()) {
     // The property is absent from the JSON response
-} else if (stopReason.isNull()) {
+} else if (id.isNull()) {
     // The property was set to literal null
 } else {
     // Check if value was provided as a string
     // Other methods include `asNumber()` and `asBoolean()`.
-    Optional<String> jsonString = stopReason.asString();
+    Optional<String> jsonString = id.asString();
 
-    // Try to deserialize into a custom type
-    MyClass myObject = stopReason.asUnknown().orElseThrow().convert(MyClass.class);
+    // If the value isn't the documented type, try to deserialize into a custom type
+    Optional<MyClass> myObject = id.asUnknown().map(value -> value.convert(MyClass.class));
 }
 ```
 
@@ -1301,6 +1301,6 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-java)
 * [Javadocs](https://javadoc.io/doc/com.anthropic/anthropic-java)
-* [API overview](https://platform.claude.com/docs/en/api/overview)
+* [Java API Reference](https://platform.claude.com/docs/en/api/java)
 * [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
 * [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
