@@ -76,13 +76,17 @@ AnthropicClient client = new() { ApiKey = "my-anthropic-api-key" };
 
 Or using a combination of the two approaches.
 
-See this table for the available options:
+The options in this table set the credential and the base URL. Other sections cover more options, such as [request timeouts](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp#timeouts) and [retry settings](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp#retries).
 
-| Property | Environment variable | Required | Default value |
-| ----- | ----- | ----- | ----- |
-| `ApiKey` | `ANTHROPIC_API_KEY` | false | - |
-| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | false | - |
-| `BaseUrl` | `ANTHROPIC_BASE_URL` | true | `"https://api.anthropic.com"` |
+| Property | Environment variable | Default value |
+| ----- | ----- | ----- |
+| `ApiKey` | `ANTHROPIC_API_KEY` | None |
+| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | None |
+| `BaseUrl` | `ANTHROPIC_BASE_URL` | `"https://api.anthropic.com"` |
+
+To call the API, the client needs a credential. Without one, the API returns a 401 error. The client can find one from a [CLI sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication) or [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation), so you don’t have to set one with these options.
+
+To pass a credential yourself, set `AuthToken` to an access token, such as one that federation issues, or set `ApiKey` to a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys). For which source wins, see the SDK’s [credential precedence](https://platform.claude.com/docs/en/manage-claude/wif-reference#credential-precedence).
 
 ### Modifying configuration
 
@@ -331,10 +335,17 @@ To save the response content to a file, or any [`Stream`](https://learn.microsof
 
 ```csharp
 using System.IO;
+using Anthropic;
+using Anthropic.Models.Files;
+
+AnthropicClient client = new();
+
+FileDownloadParams parameters = new() { FileID = "file_011CNha8iCJcU1wXNR6q4V8w" };
+var path = "/home/user/documents/report.pdf";
 
 using var response = await client.Files.Download(parameters);
 using var contentStream = await response.ReadAsStream();
-using var fileStream = File.Open(path, FileMode.OpenOrCreate);
+using var fileStream = File.Open(path, FileMode.Create);
 await contentStream.CopyToAsync(fileStream); // Or any other Stream
 ```
 
@@ -375,15 +386,7 @@ await foreach (var item in response.Enumerate())
 
 ### Logging
 
-<Warning>
-  All log messages are intended for debugging only. The format and content of log messages may change between releases.
-</Warning>
-
-Enable debug logging by setting an environment variable:
-
-```bash
-export ANTHROPIC_LOG=debug
-```
+The SDK has no logging option. To log requests, write a middleware with `Handler.Create()` and set it in `Handlers` when you create the client. For an example, see the [Registering middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware#registering-middleware) section of the SDK middleware page.
 
 ### OpenTelemetry tracing
 

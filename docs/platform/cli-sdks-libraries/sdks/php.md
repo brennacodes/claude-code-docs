@@ -162,10 +162,6 @@ When your application registers an OpenTelemetry tracer provider, the SDK emits 
 
 You can send undocumented parameters to any endpoint, and read undocumented response properties, as follows:
 
-<Note>
-  The `extra*` parameters of the same name override the documented parameters.
-</Note>
-
 ```php
 <?php
 // ...
@@ -182,6 +178,15 @@ $message = $client->messages->create(
     ),
 );
 ```
+
+Write keys as the API spells them, such as `max_tokens`. If a body key or header matches a documented parameter, the result depends on the option:
+
+* **`extraBodyParams`:** The extra value replaces the whole parameter, including any nested values.
+* **`extraHeaders`:** The extra value replaces the header, even one that the SDK sets by default.
+
+Some headers are exceptions. For example, if the client gets its token from a CLI sign-in or Workload Identity Federation, the SDK sets `Authorization` itself. To send betas, use a beta method’s `betas` parameter instead of an `anthropic-beta` header (see [Beta headers](https://platform.claude.com/docs/en/api/beta-headers)).
+
+Set each query parameter in one place: as a documented parameter or in `extraQueryParams`.
 
 ### Undocumented request parameters
 
