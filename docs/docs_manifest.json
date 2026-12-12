@@ -1902,24 +1902,24 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
       "original_md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
-      "hash": "648df350eb2eede1448515b35583172f95a6b7e3175d2bd0850f48a315f46f20",
-      "last_updated": "2026-11-11T18:03:32.674341"
+      "hash": "c7d4c53e4852432686bb79c688884f6defc74ead1bc1c176c72bbac184fba21f",
+      "last_updated": "2026-12-12T18:04:00.566649"
     },
     "platform/about-claude/use-case-guides/customer-support-chat.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
       "original_md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
-      "hash": "34c194c4f528bfb9d3fdeb09593b2bac6a7cd492813a44cfce42c605f11405ce",
-      "last_updated": "2026-10-27T18:05:56.395699"
+      "hash": "32acdf6dbf5143a795ab01c92cc36ed5f42e3bd475f5ad302b0e837ec7f42e0d",
+      "last_updated": "2026-12-12T18:04:01.259509"
     },
     "platform/about-claude/use-case-guides/legal-summarization.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
       "original_md_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
-      "hash": "7251b05d23d1b7b1525809b2913999ac2f71cd540a9b099c1e73bc97fb1cc0af",
-      "last_updated": "2026-11-11T18:03:33.986219"
+      "hash": "079ed709df7dd71f3d3964a9039b7eb829b06a47a426b467bee578aff2e6fd68",
+      "last_updated": "2026-12-12T18:04:01.909601"
     },
     "platform/about-claude/use-case-guides/ticket-routing.md": {
       "source": "platform",
@@ -2286,8 +2286,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
       "original_md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
-      "hash": "fd5095e7d9ed88d4a9d00530ffbdac095e861895db71b286c2b54d0188f8ebd4",
-      "last_updated": "2026-12-11T18:05:36.490862"
+      "hash": "3a17701a4dde978f3130d65439e3c3042ee516945530f93fb628158e71194bea",
+      "last_updated": "2026-12-12T18:04:31.371873"
     },
     "platform/agents-and-tools/tool-use/tool-search-tool.md": {
       "source": "platform",
@@ -8262,8 +8262,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/effort",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
-      "hash": "2e036d09b812e55b1c391e08d1fefd58736ebed1c08412ccc008c1e2123702b4",
-      "last_updated": "2026-12-09T15:12:12.032513"
+      "hash": "9ed9f5e001cc50dedc40a21eef493de158c7b024f15652963761ba73249ecffb",
+      "last_updated": "2026-12-12T18:12:05.980262"
     },
     "platform/build-with-claude/effort-per-message.md": {
       "source": "platform",
@@ -9198,8 +9198,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
-      "hash": "42eb1034d50a7f979e68ae82d3c7c30c6ce232adac6fb1a993dd1a60578a6aa6",
-      "last_updated": "2026-12-10T03:14:13.277595"
+      "hash": "058b04c3423231d067b71362874f17cb0029f36feac1b4ade638ce61f31e5bbc",
+      "last_updated": "2026-12-12T18:13:19.573345"
     },
     "platform/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md": {
       "source": "platform",
@@ -9438,8 +9438,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk.md",
-      "hash": "ecc76b81a6e9bea5d3b9996cfe50f24c855e068f8f36a5744bdc0977d9657961",
-      "last_updated": "2026-12-11T00:16:51.110125"
+      "hash": "191ca4109081b436e16cd1394ce917f0664176ce8664c89d37dfd98d011dcbb3",
+      "last_updated": "2026-12-12T18:13:38.719182"
     },
     "platform/manage-claude/organization-webhooks.md": {
       "source": "platform",
@@ -9934,8 +9934,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/quickstart",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/quickstart.md",
-      "hash": "5630cf7352c32f4e3a53275f7678cc90a4f30d261c3a1b6f19f790b9ce7f1280",
-      "last_updated": "2026-12-11T00:17:25.855412"
+      "hash": "cbe61d207a58d7bddf2478367466d6088e1ccb7f6bb2392e2316df4b58c996d8",
+      "last_updated": "2026-12-12T18:14:17.654429"
     },
     "platform/managed-agents/reference.md": {
       "source": "platform",
@@ -10750,16 +10750,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
       "original_md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
-      "hash": "b7dbb60aa4ca4a63e18da36403d6a626de8204d664a63092707ccc6ab23afd3f",
-      "last_updated": "2026-10-27T18:16:40.162268"
+      "hash": "d0eb2f0c41099d43f56171bf2e6bdbf093a7af9e70a77b16044a5d4742bfea33",
+      "last_updated": "2026-12-12T18:15:20.950128"
     },
     "platform/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "original_md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
-      "hash": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e",
-      "last_updated": "2026-10-29T18:15:21.508068"
+      "hash": "d1d5bee520b8b2437e3603cb9d86f3d03f96c76f716515d35f17c12992e54464",
+      "last_updated": "2026-12-12T18:15:21.544038"
     },
     "platform/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md": {
       "source": "platform",
@@ -10774,8 +10774,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
       "original_md_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
-      "hash": "05881ed07d41fdd829476a9dae5259d6ba848028f8013a1747c199fd5e4c613f",
-      "last_updated": "2026-11-19T21:13:11.310366"
+      "hash": "7a84b88627c0cb30f6a162b47761ccfe4701ef3cba3c3f3a6fc691d8c38dbc70",
+      "last_updated": "2026-12-12T18:15:22.764951"
     },
     "platform/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak.md": {
       "source": "platform",
@@ -10813,15 +10813,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-12T15:14:49.606798",
-    "fetch_duration_seconds": 814.371518,
+    "last_fetch_completed": "2026-12-12T18:15:23.476636",
+    "fetch_duration_seconds": 814.496568,
     "total_files": 1348,
     "total_successful": 1349,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-12T15:14:49.606821",
+  "last_updated": "2026-12-12T18:15:23.476658",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
