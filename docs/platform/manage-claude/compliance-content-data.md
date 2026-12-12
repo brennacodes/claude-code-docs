@@ -455,8 +455,8 @@ To delete a project:
     | Get project details returns | Meaning |
     | ----- | ----- |
     | The project | The project is not deleted yet. |
-    | 404 | The project is usually gone. |
-    | 403 | The API cannot tell whether the project is gone. |
+    | 404, if a read such as [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list) returned the project just before the delete | The project is usually gone. |
+    | 403 or any other 404 | The response doesn’t show whether the project is gone. |
   </Step>
 </Steps>
 
@@ -474,7 +474,7 @@ Delete project can affect two kinds of chats. They can be in any project or none
 
 Delete project can leave the following content:
 
-* **Remote sessions:** Some of the project’s remote sessions can remain. One example is a session that one of the project’s sessions started for a user.
+* **Remote sessions:** Some of the project’s remote sessions can remain.
 * **Sessions from before an upgrade:** Sessions from before [an upgrade from a classic project](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) can remain. Until the delete, the API lists these sessions under the new project.
 * **Scheduled tasks:** The delete ends some of the project’s scheduled tasks, and others can keep running. The user who owns a task can delete it in claude.ai.
 * **Published artifacts and local files:** Artifacts that the sessions published remain. So do files that the sessions left on users’ computers or on self-hosted runners.

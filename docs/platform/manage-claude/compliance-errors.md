@@ -415,6 +415,7 @@ These 404s mean something else:
 * **`Local sessions are not available.`:** Every local session call returns it, the list included, while the endpoints are unavailable to your parent organization. It does not depend on the session ID and can be temporary. Keep your queued IDs, and see [Local session not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-session-not-found).
 * **404 from a `pending` remote session’s messages endpoint:** A session still being provisioned has no transcript yet. Its messages endpoint returns 404 until the session starts. See [Remote session not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#remote-session-not-found).
 * **A file in the new projects experience:** An ID from before the file’s last save usually returns 404 while the file remains. See [File not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#file-not-found).
+* **A project in the new projects experience:** The API doesn’t return every such project, so a 404 doesn’t prove that the project or its files are gone. See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 The activity-type strings cited in each Fix, such as `claude_chat_created`, are values you can pass to the Activity Feed `activity_types[]` filter. For every supported value, see [Query compliance activities](https://platform.claude.com/docs/en/api/compliance/activities/list).
 
@@ -509,6 +510,8 @@ No project found with provided id, or it has already been deleted.
 ```
 
 **Cause:** The project ID does not exist or has been deleted. The project detail, attachments, and collaborators endpoints return the first body; `DELETE /v1/compliance/apps/projects/{project_id}` returns the second.
+
+The API doesn’t return every project in the new projects experience, so these errors can also appear for one that still exists.
 
 **Fix:** Reconcile against recent `claude_project_created` or `claude_project_deleted` activities. The Activity Feed continues to expose the project’s lifecycle events even after the project itself is gone. When your organization’s retention policy deletes a project, the Activity Feed records no `claude_project_deleted` activity.
 
