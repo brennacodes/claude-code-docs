@@ -10813,15 +10813,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-14T00:18:39.586560",
-    "fetch_duration_seconds": 777.830971,
+    "last_fetch_completed": "2026-12-14T03:16:47.769748",
+    "fetch_duration_seconds": 817.848868,
     "total_files": 1348,
     "total_successful": 1349,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-14T00:18:39.586585",
+  "last_updated": "2026-12-14T03:16:47.769775",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
