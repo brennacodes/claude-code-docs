@@ -278,9 +278,15 @@ You can retry the request.
 
   default: claude_chat_deleted
 
-- `id: string`
+- `claude_chat_id: string`
 
   The ID of the Claude chat that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_chat_id` instead; `id` always has the same value.
+
+  Use `claude_chat_id` instead; it has the same value.
 
 ### Example
 
@@ -295,6 +301,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID \
 
 ```json
 {
+  "claude_chat_id": "claude_chat_abc123",
   "id": "claude_chat_abc123",
   "type": "claude_chat_deleted"
 }
@@ -380,9 +387,15 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID \
 
     default: claude_chat_deleted
 
-  - `id: string`
+  - `claude_chat_id: string`
 
     The ID of the Claude chat that was deleted
+
+  - `id: string`
+
+    **Deprecated**: Use `claude_chat_id` instead; `id` always has the same value.
+
+    Use `claude_chat_id` instead; it has the same value.
 
 ## Chats › Messages
 
@@ -746,11 +759,11 @@ Retrieves message history and file metadata for a specific chat.
 
   - `generated_files: array of object or null`
 
-    Downloadable files the assistant created via tool use (e.g. PDF, spreadsheet, slide deck). Distinct from `files`, which are uploads attached to the message. Download an entry whose id starts with `claude_gen_file_` via `GET /v1/compliance/apps/chats/generated-files/{claude_gen_file_id}/content`, and one whose id starts with `claude_file_` via `GET /v1/compliance/apps/chats/files/{claude_file_id}/content`.
+    Downloadable files the assistant created via tool use (e.g. PDF, spreadsheet, slide deck). Distinct from `files`, which are uploads attached to the message. Download via `GET /v1/compliance/apps/chats/generated-files/{claude_gen_file_id}/content`.
 
     - `id: string`
 
-      Id of the file: either a generated-file id, e.g. 'claude_gen_file_abc123', or a file id, e.g. 'claude_file_abc123'; the prefix tells them apart. Download the first from the generated-files content endpoint and the second from the files content endpoint. Treat everything after the prefix as an opaque string; the encoding may change without notice.
+      Generated-file id, e.g. 'claude_gen_file_abc123'. Treat the whole id as an opaque string; the encoding may change without notice.
 
     - `filename: string`
 
@@ -991,7 +1004,7 @@ download the bytes.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 
@@ -1159,9 +1172,15 @@ operation that cannot be undone.
 
   default: claude_file_deleted
 
-- `id: string`
+- `claude_file_id: string`
 
   The ID of the file that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_file_id` instead; `id` always has the same value.
+
+  Use `claude_file_id` instead; it has the same value.
 
 #### Example
 
@@ -1176,6 +1195,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID \
 
 ```json
 {
+  "claude_file_id": "claude_file_xyz789",
   "id": "claude_file_xyz789",
   "type": "claude_file_deleted"
 }
@@ -1196,7 +1216,7 @@ downloads as a JPEG copy, which may be resized and has no such metadata.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 
@@ -1230,7 +1250,7 @@ Use the sibling `/content` endpoint to download the bytes.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 #### Headers
 
@@ -1248,9 +1268,9 @@ Use the sibling `/content` endpoint to download the bytes.
 
   Opaque generated-file id, e.g. 'claude_gen_file_abc123'.
 
-- `claude_chat_id: string`
+- `claude_chat_id: string or null`
 
-  The chat this generated file belongs to
+  The chat this generated file belongs to. When several chats use the file, one of them. Null when no chat is recorded for the file.
 
 - `created_at: string or null`
 
@@ -1306,7 +1326,7 @@ Downloads the binary content of a file the assistant created via tool use.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}/content` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 #### Headers
 

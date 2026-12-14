@@ -2112,7 +2112,13 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     default: plugin_deleted
 
+  - `plugin_id: string`
+
+    The deleted Plugin's ID.
+
   - `id: string`
+
+    **Deprecated**: Use `plugin_id` instead; `id` always has the same value.
 
     The deleted Plugin's ID.
 
@@ -2145,6 +2151,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 ```json
 {
   "id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
+  "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "type": "plugin_deleted"
 }
 ```
@@ -2161,7 +2168,13 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     default: plugin_deleted
 
+  - `plugin_id: string`
+
+    The deleted Plugin's ID.
+
   - `id: string`
+
+    **Deprecated**: Use `plugin_id` instead; `id` always has the same value.
 
     The deleted Plugin's ID.
 

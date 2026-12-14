@@ -42,17 +42,16 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Claude in Slack | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
 | Claude Security (beta) | Off, regardless of your organization’s settings. |
-| Standalone Claude Design app (being deprecated) | Not supported. See [Encrypted with Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). |
 
 ## Encrypted with Anthropic’s key
 
-The features that store this data stay available, but the data isn’t encrypted with your key. You can turn off some of these features in **Settings**.
+This data isn’t encrypted with your key. The features that store it stay available, except the standalone Claude Design app, which is retired. You can turn off some of these features in **Settings**.
 
 | Data | Details |
 | ----- | ----- |
 | Existing data before key setup | Written before [your key takes effect](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
 | Search indexes from before key setup | Content indexed before your key takes effect stays under Anthropic’s key until it’s updated or deleted. Revoking your key doesn’t lock it. See [Search and your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key). |
-| Standalone Claude Design app (being deprecated) | The standalone Claude Design app at claude.ai/design is not supported with CMEK, and its data might not be encrypted under your key. The standalone app is closing. Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
+| Standalone Claude Design app (retired) | Data from the standalone Claude Design app at claude.ai/design might not be encrypted under your key. For what happens to that data, see [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude). Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
 | Account data for users in your organization | Includes names, email addresses, profile pictures, and device names. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
