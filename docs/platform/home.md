@@ -269,7 +269,7 @@ description: Build with Claude models through the Messages API or Claude Managed
     </HomeFeature>
 
     <HomeFeature title="Structured outputs" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" art="structured-outputs">
-      Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
+      Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable.
     </HomeFeature>
 
     <HomeFeature title="Effort" href="https://platform.claude.com/docs/en/build-with-claude/effort" art="effort">

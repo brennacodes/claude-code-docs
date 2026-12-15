@@ -96,7 +96,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -109,7 +109,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -123,13 +123,14 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -141,14 +142,14 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -480,7 +481,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings set \
+     ant beta:organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -489,7 +490,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -502,7 +503,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.set(
+     const setting = await client.beta.organization.plugins.installationSettings.update(
        "organization",
        {
          plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -515,16 +516,16 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+     using Anthropic.Models.Beta.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = InstallationPreference.Required,
+             InstallationPreference = BetaPluginInstallationPreference.Required,
          }
      );
 
@@ -535,12 +536,12 @@ Serving a version does not make the plugin available to members. A plugin create
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+     	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.BetaPluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -552,17 +553,18 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+     import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-         var params = InstallationSettingSetParams.builder()
+         var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(InstallationSettingSetParams.InstallationPreference.REQUIRED)
+             .installationPreference(BetaPluginInstallationPreference.REQUIRED)
              .build();
          var setting = client.beta().organization().plugins().installationSettings()
-             .set("organization", params);
+             .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
          IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -570,15 +572,15 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+     use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->set(
+     $setting = $client->beta->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-         installationPreference: InstallationPreference::REQUIRED,
+         installationPreference: PluginInstallationPreference::REQUIRED,
      );
 
      echo "plugin_id: {$setting->pluginID}\n";
@@ -589,7 +591,7 @@ Serving a version does not make the plugin available to members. A plugin create
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -748,7 +750,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -761,7 +763,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -775,13 +777,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -793,14 +796,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $plugins->nextPage.
@@ -2257,7 +2260,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings set \
+  ant beta:organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2266,7 +2269,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2279,7 +2282,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.set(
+  const setting = await client.beta.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2292,16 +2295,16 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = InstallationPreference.Available,
+          InstallationPreference = BetaPluginInstallationPreference.Available,
       }
   );
 
@@ -2312,12 +2315,12 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+  	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2329,17 +2332,18 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      var params = InstallationSettingSetParams.builder()
+      var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(InstallationSettingSetParams.InstallationPreference.AVAILABLE)
+          .installationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var setting = client.beta().organization().plugins().installationSettings()
-          .set("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
+          .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
       IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -2347,15 +2351,15 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->set(
+  $setting = $client->beta->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-      installationPreference: InstallationPreference::AVAILABLE,
+      installationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "plugin_id: {$setting->pluginID}\n";
@@ -2367,7 +2371,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2702,12 +2706,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = OwnerType.Organization }
+      new() { OwnerType = BetaPluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -2722,7 +2726,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
   	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaOrganizationPluginMarketplaceListParamsOwnerTypeOrganization,
+  		OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	},
   )
 
@@ -2737,12 +2741,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(PluginMarketplaceListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .build();
       var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
 
@@ -2753,13 +2758,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $marketplaces = $client->beta->organization->pluginMarketplaces->list(
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Only this page; for the next, call list() again with page: $marketplaces->nextPage.
@@ -2922,13 +2927,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = DefaultInstallationPreference.Available }
+      new() { DefaultInstallationPreference = BetaPluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -2944,7 +2949,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
   	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaOrganizationPluginMarketplaceUpdateParamsDefaultInstallationPreferenceAvailable,
+  		DefaultInstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2957,12 +2962,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(PluginMarketplaceUpdateParams.DefaultInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var marketplace = client.beta().organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
@@ -2974,14 +2980,14 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceUpdateParams\DefaultInstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
   $marketplace = $client->beta->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
-      defaultInstallationPreference: DefaultInstallationPreference::AVAILABLE,
+      defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "id: {$marketplace->id}\n";
