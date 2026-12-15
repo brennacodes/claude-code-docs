@@ -42832,11 +42832,11 @@ so keep paging until `has_more` is `false`.
 
     - `destination_origin: optional string or null`
 
-      Scheme, host and port of the storage the file was sent to, e.g. "https://upload.example.com"; the path and query are never included. If the host could contain a key or token, it is replaced by the connector's listed upload host that it matched, e.g. "*.example.com", or by "credential-redacted.invalid" when that listed host could contain one too; the scheme and port are kept. Set when export_destination is connector.
+      Scheme, host and port of the storage the file was sent to, e.g. "https://upload.example.com"; the path and query are never included. If the host could contain a key or token, it is replaced by the connector's listed upload host that it matched, e.g. "*.example.com", or by "credential-redacted.invalid" when that listed host could contain one too; the scheme and port are kept. Set when export_destination is connector, unless the organization has a customer-managed key.
 
     - `file_sha256: optional string or null`
 
-      SHA-256 digest (lowercase hex) of the exported file's bytes, so an auditor can match the event to a copy of the file; the file itself is never recorded. Set when export_destination is connector.
+      SHA-256 digest (lowercase hex) of the exported file's bytes, so an auditor can match the event to a copy of the file; the file itself is never recorded. Set when export_destination is connector, unless the organization has a customer-managed key.
 
     - `mcp_server_id: optional string or null`
 
