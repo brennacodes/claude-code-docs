@@ -9350,8 +9350,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/compliance-sessions",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/compliance-sessions.md",
-      "hash": "6b67824a10fe36d1d01960fcf4dd39ddb5bf83d2b662662f77123815268883ff",
-      "last_updated": "2026-12-12T03:14:56.042621"
+      "hash": "dc844e36cb457e66de11fc8e5e23372d0772359d98547d22ed1a538124be56f7",
+      "last_updated": "2026-12-15T06:15:24.762956"
     },
     "platform/manage-claude/data-residency.md": {
       "source": "platform",
@@ -9494,8 +9494,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint",
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint.md",
-      "hash": "e842eff8b3cac06f0e12d752338a3dc4b1dc3ccdccff2aa2a0b2c61916221ab4",
-      "last_updated": "2026-12-12T03:15:08.502337"
+      "hash": "80388f7f8aaa19f5e8f34530b8ad485727fca463d62b0d0e68cbc9827cd0f222",
+      "last_updated": "2026-12-15T06:15:36.648896"
     },
     "platform/manage-claude/inference-hooks-file-checks.md": {
       "source": "platform",
@@ -9649,6 +9649,14 @@
       "hash": "e57d4dbbf086e28a9367ab589abb4b53a98e422f52e31204b49e2bdc86d5612b",
       "last_updated": "2026-12-15T03:15:33.720134"
     },
+    "platform/manage-claude/plugins-api/troubleshooting.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting.md",
+      "hash": "affe45fd38032abc0cf3b7365d6098019ffbe68551349fe19d2be0754bd96724",
+      "last_updated": "2026-12-15T06:15:49.891130"
+    },
     "platform/manage-claude/project-tags.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
@@ -9704,6 +9712,30 @@
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api.md",
       "hash": "ba7848dc008299d6301e9885cc82fa0b7665eb524499bef70cc51e5629cca7af",
       "last_updated": "2026-12-15T03:15:38.304934"
+    },
+    "platform/manage-claude/usage-cost-analytics-api/projects-and-project-tags.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags.md",
+      "hash": "eabc9ccf7ac8da339951aad52f7a1a85549a564a3abb54c948f2a90029a4b131",
+      "last_updated": "2026-12-15T06:15:55.130260"
+    },
+    "platform/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md",
+      "hash": "9fe259f33877d3d9aede7f407a6f4ac3bfca652ac7a155a773653a54dab0c93c",
+      "last_updated": "2026-12-15T06:15:55.792043"
+    },
+    "platform/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting.md",
+      "hash": "cfed79c84485d36749d718a6ea967c63781a9adfb88f48cc0e3fe238ea706d47",
+      "last_updated": "2026-12-15T06:15:56.438156"
     },
     "platform/manage-claude/usage-cost-api.md": {
       "source": "platform",
@@ -10992,8 +11024,8 @@
       "name": "Claude Platform API",
       "sitemap_url": "https://platform.claude.com/sitemap.xml",
       "base_url": "https://platform.claude.com",
-      "pages_discovered": 1151,
-      "pages_fetched": 1146,
+      "pages_discovered": 1155,
+      "pages_fetched": 1150,
       "pages_failed": 5,
       "failed_pages": [
         "/docs/en/about-claude/use-case-guides/overview",
@@ -11005,15 +11037,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-15T03:17:21.303737",
-    "fetch_duration_seconds": 874.955201,
-    "total_files": 1372,
-    "total_successful": 1373,
+    "last_fetch_completed": "2026-12-15T06:17:38.487488",
+    "fetch_duration_seconds": 860.22279,
+    "total_files": 1376,
+    "total_successful": 1377,
     "total_failed": 5,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-15T03:17:21.303761",
+  "last_updated": "2026-12-15T06:17:38.487508",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
