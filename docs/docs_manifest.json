@@ -10537,6 +10537,14 @@
       "hash": "a3f3a2ebcde9b073adec21083bf793b656b764cfc3eaaabc5a34d169a849f991",
       "last_updated": "2026-12-16T06:15:37.084490"
     },
+    "platform/managed-agents/self-hosted/sandbox-files.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files",
+      "original_md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files.md",
+      "hash": "96394ed85e535f202cd307e408102390271c7dee66d25606adc55e6c3017b148",
+      "last_updated": "2026-12-16T12:16:32.425493"
+    },
     "platform/managed-agents/self-hosted/stop-a-sandbox.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
@@ -11144,8 +11152,8 @@
       "name": "Claude Platform API",
       "sitemap_url": "https://platform.claude.com/sitemap.xml",
       "base_url": "https://platform.claude.com",
-      "pages_discovered": 1165,
-      "pages_fetched": 1162,
+      "pages_discovered": 1166,
+      "pages_fetched": 1163,
       "pages_failed": 3,
       "failed_pages": [
         "/docs/en/about-claude/use-case-guides/overview",
@@ -11155,15 +11163,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-16T09:16:13.034732",
-    "fetch_duration_seconds": 839.859285,
-    "total_files": 1391,
-    "total_successful": 1392,
+    "last_fetch_completed": "2026-12-16T12:17:23.588084",
+    "fetch_duration_seconds": 890.640635,
+    "total_files": 1392,
+    "total_successful": 1393,
     "total_failed": 3,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-16T09:16:13.034788",
+  "last_updated": "2026-12-16T12:17:23.588110",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
