@@ -616,9 +616,7 @@ To stop the SDK from sending these headers, for example when your HTTP client in
     const client = new Anthropic({ openTelemetry: { propagation: false } });
     ```
 
-    <Warning>
-      Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
-    </Warning>
+    Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
   </CodeGroupItem>
 
   ```csharp C#
@@ -659,7 +657,7 @@ While the SDK calls an [MCP tool](https://platform.claude.com/docs/en/agents-and
 
 ### Identify your end users
 
-[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs that a request carries in its W3C `baggage` header. To set the [`user.id`](https://platform.claude.com/docs/en/api/opentelemetry/spans#user.id) attribute on the API spans for a request, send the request with a `user.id` baggage entry set to your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
+[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs in a request’s W3C `baggage` header. To set [`user.id`](https://platform.claude.com/docs/en/api/opentelemetry/spans#user.id) on the [API spans](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) for a request, send a `user.id` baggage entry with your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
 
 <CodeGroup>
   ```bash cURL
@@ -804,6 +802,7 @@ While the SDK calls an [MCP tool](https://platform.claude.com/docs/en/agents-and
 | The Java SDK doesn’t send spans to the registered tracer provider, or doesn’t send trace context to the API | Another dependency sets `opentelemetry-api` below 1.57.0. Upgrade `opentelemetry-api` to 1.57.0 or later. |
 | The SDK spans don’t nest under your spans, or the spans that your tool creates don’t nest under the tool span | Call the SDK from inside one of your own spans, as the example in [Connect API spans to your own traces](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) does. In Go, start the spans that your tool creates from the `ctx` that the tool runner passes to it. |
 | Requests from the SDK don’t have a `traceparent` header | Register the W3C trace context propagator with OpenTelemetry. The SDK writes the headers with your application’s propagator. |
+| API spans don’t have `user.id` | Except in C#, register the W3C baggage propagator with OpenTelemetry. Make sure that the ID doesn’t contain an email address. The API doesn’t set `user.id` if your organization has a [HIPAA or FERPA data-handling restriction with Anthropic](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode). For Managed Agents turns, see [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn). |
 | A stream’s SDK span doesn’t end or doesn’t have the response | See [Tracing a stream](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-stream). |
 | Each request appears twice | A request’s SDK span and API span have the same name. Use the span kind or `service.name` to tell them apart. If another library also traces the SDK, turn off one of the two. |
 
