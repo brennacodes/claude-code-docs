@@ -76,8 +76,8 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.23.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.23.0")
         ```
       </Tab>
 
@@ -86,12 +86,12 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.23.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.22.0</version>
+            <version>3.23.0</version>
         </dependency>
         ```
       </Tab>
@@ -112,6 +112,16 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     ```
 
     For Entra ID authentication, you pass the client a token provider. The provider in [Microsoft Entra authentication](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#microsoft-entra-authentication) gets its tokens from the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli), so install the Azure CLI to use that provider.
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features foundry
+    cargo add tokio --features macros,rt-multi-thread
+
+    # For Entra ID authentication, also install the Azure Identity library and anyhow
+    cargo add anyhow azure_core azure_identity
+    ```
   </Tab>
 </Tabs>
 
@@ -361,6 +371,23 @@ The SDK’s Foundry client requires an API key and either a resource name or bas
 
   message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::foundry,
+      types::messages::{MessageCreateParams, MessageParam},
+  };
+
+  // Reads the API key from ANTHROPIC_FOUNDRY_API_KEY
+  let client = foundry::ClientBuilder::from_env()
+      .resource("example-resource") // your resource name
+      .build()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
 <Warning>
@@ -606,6 +633,38 @@ Entra ID authentication lets you manage access with Azure RBAC, integrate with y
 
   message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::{
+          platforms::foundry::{self, Auth, ENTRA_ID_SCOPE},
+          types::messages::{MessageCreateParams, MessageParam},
+      };
+      use azure_core::credentials::TokenCredential;
+      use azure_identity::DeveloperToolsCredential;
+
+      // Get a Microsoft Entra ID token from the Azure CLI. The client calls this
+      // provider for every request and retry, so in production, use a credential
+      // that caches tokens, such as ManagedIdentityCredential.
+      let credential = DeveloperToolsCredential::new(None)?;
+      let token_provider = Auth::token_provider(|| async move {
+          let result = credential.get_token(&[ENTRA_ID_SCOPE], None).await;
+          result.map(|access| access.token.secret().to_owned())
+      });
+
+      let client = foundry::Client::builder()
+          .resource("example-resource") // your resource name
+          .auth(token_provider)
+          .build()?;
+
+      let question = MessageParam::user("Hello!");
+      let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Correlation request IDs
@@ -632,6 +691,7 @@ On Microsoft Foundry, all [available models](https://platform.claude.com/docs/en
 * Models API
 * Message Batches API
 * Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback); use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead)
+* [Signing in with Claude](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude) (create your app in an organization on the first-party Claude API instead)
 * User profile endpoints (`/v1/user_profiles`; [create profiles on the Claude API](https://platform.claude.com/docs/en/manage-claude/user-profiles#before-you-begin) instead)
 
 ### Additional features not supported when hosted on Azure

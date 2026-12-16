@@ -169,6 +169,19 @@ First, [find the newest version](https://platform.claude.com/docs/en/api/beta/us
     puts "#{version.id} #{version.file.size_bytes} #{version.file.sha256}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let page = lists.list(params).await?;
+
+  for version in page.data {
+      let file = version.file;
+      println!("{} {} {}", version.id, file.size_bytes, file.sha256);
+  }
+  ```
 </CodeGroup>
 
 The response holds the newest version:
@@ -295,6 +308,15 @@ Then, [download that version’s file](https://platform.claude.com/docs/en/api/b
 
   IO.copy_stream(file, "eligibility_list.csv")
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
+
+  file.save_to("eligibility_list.csv").await?;
+  ```
 </CodeGroup>
 
 Before you use the file, check that its size and SHA-256 hash match `size_bytes` and `sha256`. If either value differs, download the whole file again.
@@ -340,8 +362,8 @@ A workspace that you create for this doesn’t copy settings from your other wor
 Where you separate these two groups depends on your platform:
 
 * **The Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** Use a separate workspace for each group.
-* **Amazon Bedrock:** Ask your account team.
-* **Claude Models on Google Cloud (Google managed):** Ask your account team.
+* **Amazon Bedrock:** Use a separate AWS account for each group, and send your account team the account IDs.
+* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your account team the project IDs.
 * **Microsoft Foundry:** Ask your account team.
 
 On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself. Before you move eligible traffic to any cloud platform, wait for your Anthropic account team to confirm that access with ZDR is on.
@@ -557,6 +579,23 @@ Use your own user profile ID in place of the one in the sample. If you send the 
 
   puts profile.policy_attestations
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", attestation)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
+  ```
 </CodeGroup>
 
 The response shows the mark in `policy_attestations`. To read it later, retrieve the user profile with the same beta header. If the update fails, check the status:
@@ -718,6 +757,19 @@ First, stop sending that end customer’s requests with ZDR. Removing the mark d
   )
 
   puts profile.policy_attestations
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", None)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
   ```
 </CodeGroup>
 

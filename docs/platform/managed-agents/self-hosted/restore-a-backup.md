@@ -96,6 +96,8 @@ Give the restored database your current database’s name so that your connectio
 
 <Tabs>
   <Tab title="Kubernetes">
+    If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
     Set `$server` to the name of your server’s Deployment:
 
     ```bash
@@ -377,7 +379,7 @@ The `_upgraded` database still holds what clients wrote between the backup and t
 To check a backup before you depend on it, load it into a second database and then delete that database. Your deployment keeps running, and the backup passes if it loads with no error.
 
 <Warning>
-  Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your model and MCP servers.
+  Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your inference provider and MCP servers.
 </Warning>
 
 In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with the paths of your backup and its backup key.

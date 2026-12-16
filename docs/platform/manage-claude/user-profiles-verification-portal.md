@@ -121,6 +121,20 @@ To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{
 
   puts action_url.url
   ```
+
+  ```rust Rust
+  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = ActionUrlCreateParams::builder()
+      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .action(UserProfileAction::enroll_end_user())
+      .build();
+  let action_url = client.user_profiles().action_urls().create(params).await?;
+
+  println!("{}", action_url.url);
+  ```
 </CodeGroup>
 
 The response contains the link and the time it stops working:
@@ -139,7 +153,7 @@ Anyone who has the link can use it until it expires, so give it only to the end 
 
 The call returns a `404` if creating enrollment links isn’t enabled for your organization. That’s the same status as for a user profile ID it can’t find, so check the ID first.
 
-If you’re using Claude Platform on AWS, create the link with `POST /v1/user_profiles/{id}/enrollment_url` instead, and send the `anthropic-beta: user-profiles-2026-08-18` header. That request takes no body, and the response has the same `url` and `expires_at` fields. In the SDK and the CLI, that call is in the beta namespace: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`).
+If you’re using Claude Platform on AWS, create the link with `POST /v1/user_profiles/{id}/enrollment_url` instead, and send the `anthropic-beta: user-profiles-2026-08-18` header. That request takes no body, and the response has the same `url` and `expires_at` fields. In the SDK and the CLI, that call is in the beta namespace: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`; rust: `client.beta().user_profiles().create_enrollment_url()`).
 
 If you use a Microsoft Foundry deployment hosted on Anthropic, create the link from the Claude API organization that created the user profile. `POST /v1/user_profiles/{id}/action_urls` is not available on Microsoft Foundry.
 
