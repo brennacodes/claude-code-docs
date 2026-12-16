@@ -219,9 +219,25 @@ If you send user profile IDs to Claude Models on Google Cloud (Google managed) o
 
 Linking an account or project has these steps:
 
-1. An admin or owner of the organization that creates your user profiles goes to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. There, they start linking the account or project.
-2. Someone who can manage IAM in the AWS account or Google Cloud project follows the instructions that the portal provides.
-3. An admin or owner of the organization that creates your user profiles completes the verification in the portal. The link is complete when the portal shows the account or project as **Linked**.
+<Steps>
+  <Step title="Start the link">
+    Have an admin or owner of the organization that creates your user profiles go to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. There, they start linking the account or project.
+  </Step>
+
+  <Step title="Follow the portal’s instructions">
+    Have someone who can manage IAM in the AWS account or Google Cloud project follow the instructions that the portal provides.
+  </Step>
+
+  <Step title="Complete the verification">
+    Have an admin or owner of the same organization complete the verification in the portal.
+
+    The portal can ask what the account or project is used for, and you might need [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) to change the answer later. Keep your own usage in a separate account or project, and select **Customer use** for each one that serves end customers.
+  </Step>
+
+  <Step title="Check the link">
+    The link is complete when the portal shows the account or project as **Linked**.
+  </Step>
+</Steps>
 
 ## Next steps
 

@@ -25,6 +25,8 @@ For deployments hosted on Azure, Anthropic processes prompts and completions on 
   Anthropic acts as an independent processor for Microsoft. Customers using Claude through Microsoft Foundry are subject to Anthropic’s [data use terms](https://www.anthropic.com/legal). Anthropic provides its safety and data commitments.
 </Note>
 
+If you have data retention or HIPAA requirements, see [Data handling on Claude in Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling) before you send data.
+
 ## Prerequisites
 
 Before you start, ensure you have:
@@ -705,6 +707,15 @@ The following features are available for deployments hosted on Anthropic but are
 * [Files API](https://platform.claude.com/docs/en/build-with-claude/files)
 
 Requests that use these features against a deployment hosted on Azure return a `400 Bad Request` error by design. Claude Code detects deployments hosted on Azure and automatically adapts its feature set.
+
+## Legacy zero data retention and HIPAA readiness
+
+You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):
+
+* **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Available to eligible customers, on request and subject to Anthropic’s approval.
+* **[HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Use this arrangement if your organization handles protected health information (PHI). Claude in Microsoft Foundry is an eligible service if you meet the requirements.
+
+For the requirements and whom to ask, see [Data handling on Claude in Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling).
 
 ## API responses
 

@@ -323,6 +323,8 @@ The new release migrates the database and then starts your server.
 
 [Start a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#start-a-session) and ask the agent to run a command. If the command runs, your clients can send messages again. Then, finish any changes that had to wait for the upgrade.
 
+On Docker Compose, the old and new directories control the same stack, so `docker compose down -v` in either one deletes your database.
+
 If the new release doesn’t start or the command doesn’t run, [troubleshoot the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#upgrades). If you can’t fix the cause, [roll back the upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back).
 
 ## Next steps
