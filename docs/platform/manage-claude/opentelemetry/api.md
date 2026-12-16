@@ -78,7 +78,7 @@ On Claude Platform on AWS, sign in to the Console through the AWS Console, as [S
 
 To add a destination with the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api), use admin credentials for your platform:
 
-* **Claude API:** Sign in to the CLI as an admin, or use an [`org:admin` token](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations.
+* **Claude API:** Sign in to the CLI as an admin, or use an [`org:admin` token](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations. A job that uses one to rotate the credentials in a destination’s headers is refused. The destination’s deliveries then fail once your observability platform revokes the old credentials.
 * **Claude Platform on AWS:** Sign the requests with your AWS credentials and send them to `https://aws-external-anthropic.{region}.api.aws`, as in [Making requests](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#making-requests). Your [IAM policy](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions) determines who can manage destinations.
 * **Claude Models on Google Cloud (Anthropic managed):** Use your Google Cloud credentials with the SDK, the CLI, or HTTP requests, as [Making requests on Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) describes. With the CLI, don’t sign in with `ant auth login`, and clear the CLI credentials that [Credential precedence](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#credential-precedence) lists, such as `--profile` and `ANTHROPIC_API_KEY`. For HTTP requests, such as with cURL, use the base URL for organization-level routes, which ends in `/claudeOrganization/invoke`.
 
@@ -265,6 +265,8 @@ To add a destination with the [Admin API](https://platform.claude.com/docs/en/ma
     ```
   </CodeGroupItem>
 </CodeGroup>
+
+Signing in with `--profile` makes that profile the [active profile](https://platform.claude.com/docs/en/manage-claude/wif-reference#active-profile). SDK clients and `ant` commands that don’t name a profile then use it, unless `ANTHROPIC_API_KEY` is set. To switch back, run `ant profile activate` with the profile that was active before. The sign-in prints that profile’s name.
 
 In the request, enter your observability platform’s endpoint URL and headers, and set `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`) to a size in bytes that your observability platform accepts (see [Content limits](https://platform.claude.com/docs/en/manage-claude/opentelemetry#content-limits)). To list, test, change, or delete destinations, or to add or remove one workspace, use the other methods of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations).
 
@@ -716,6 +718,10 @@ The API disables a destination when:
 While a destination is disabled, the API drops the spans for it, and they aren’t sent after you enable it again. To resume export, fix the cause, then click the destination on the [OpenTelemetry settings page](https://platform.claude.com/settings/opentelemetry) in the Console while the **Workspace** filter shows **All**. Check the fix with **Send test**, then click **Enable**. Export starts again within about a minute. Until the next delivery, the **Delivery** column can still show **Failing** with the old error.
 
 To change a destination, open its page the same way, change its settings, and click **Save**. You can also click **Disable** or **Enable** there, or **Delete** in the **More actions** menu. Deliveries stop within about a minute after you disable or delete a destination. If you change the host of the **OTLP endpoint URL**, enter the header values again. If the destination has a **Traces endpoint URL**, give it the same new host, or clear it.
+
+### Email notifications
+
+Your organization’s admins can get an email when someone adds a destination or changes where or what it sends. They can also get one when a destination’s deliveries keep failing or the API disables it.
 
 ## Limits
 
