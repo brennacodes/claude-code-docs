@@ -8,6 +8,8 @@ Before you offer zero data retention (ZDR) to your customers (“end customers�
 
 First, check your end customers against Anthropic’s criteria. One way to check is Anthropic’s eligibility list, which you match against on your own systems. Then, [separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
 
+Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
+
 ## Before you begin
 
 You need the following:
@@ -171,7 +173,7 @@ First, [find the newest version](https://platform.claude.com/docs/en/api/beta/us
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
   let lists = client.beta().user_profiles().eligibility_lists();
@@ -310,7 +312,7 @@ Then, [download that version’s file](https://platform.claude.com/docs/en/api/b
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let lists = client.beta().user_profiles().eligibility_lists();
   let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
@@ -602,20 +604,27 @@ Use your own user profile ID in place of the one in the sample. If you send the 
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", attestation)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", attestation)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -785,16 +794,23 @@ First, stop sending that end customer’s requests with ZDR. Removing the mark d
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+  use anthropic::{
+      Client,
+      types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", None)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", None)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

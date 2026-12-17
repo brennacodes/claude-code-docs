@@ -246,11 +246,11 @@ description: Build with Claude models through the Messages API or Claude Managed
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
-      let params = MessageCreateParams::new(
-          Model::ClaudeOpus5_5,
-          [MessageParam::user("Hello, Claude")],
-          1024, // max_tokens
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([MessageParam::user("Hello, Claude")])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())

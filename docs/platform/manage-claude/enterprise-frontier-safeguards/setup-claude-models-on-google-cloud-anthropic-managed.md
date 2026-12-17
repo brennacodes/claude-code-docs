@@ -30,7 +30,7 @@ If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a n
 
 For workloads with PHI, use a separate organization with HIPAA readiness turned on.
 
-HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
+HIPAA readiness needs a BAA with Anthropic, which [rules out EFS on two other platforms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#baa).
 
 Finally, answer these questions:
 
@@ -66,7 +66,7 @@ To open the Claude Console, go to [Claude Platform](https://console.cloud.google
 
 ## What getting access changes
 
-If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
+A BAA on its own doesn’t keep you from using EFS on this platform.
 
 <Warning>
   Accepting the terms turns on the Compliance API for your organization, and for any other eligible organization linked to your [Verification Portal](https://portal.anthropic.com) profile.
@@ -104,6 +104,8 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 ### Accept the terms
 
 You get access to EFS only after you accept the terms and Anthropic has a record that your organization doesn’t process PHI. That record [rules out HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi) for your organization.
+
+If your company has both a Business Associate Agreement (BAA) with Anthropic and Legacy Zero Data Retention (ZDR), [use EFS in a new organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#baa). Don’t confirm that your current organization is free of PHI, either in the Verification Portal or through your account team.
 
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, click **Open Verification Portal** on the same page, and then click **Accept terms** in the Verification Portal.
 

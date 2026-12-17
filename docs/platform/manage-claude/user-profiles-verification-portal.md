@@ -123,17 +123,24 @@ To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{
   ```
 
   ```rust Rust
-  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+  use anthropic::{
+      Client,
+      types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ActionUrlCreateParams::builder()
-      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .action(UserProfileAction::enroll_end_user())
-      .build();
-  let action_url = client.user_profiles().action_urls().create(params).await?;
+      let params = ActionUrlCreateParams::builder()
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .action(UserProfileAction::enroll_end_user())
+          .build();
+      let action_url = client.user_profiles().action_urls().create(params).await?;
 
-  println!("{}", action_url.url);
+      println!("{}", action_url.url);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

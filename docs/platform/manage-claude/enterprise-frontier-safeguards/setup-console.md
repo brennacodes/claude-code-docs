@@ -26,7 +26,7 @@ First, decide which [workspaces](https://platform.claude.com/docs/en/manage-clau
 
 ### Keep PHI out of EFS
 
-On Claude Platform, accepting the terms gives access to EFS only to organizations that don’t process protected health information (PHI).
+On Claude Platform, accepting the terms gives access to EFS only to organizations that don’t process protected health information (PHI). A Business Associate Agreement (BAA) with Anthropic doesn’t change that.
 
 <Warning>
   EFS is not a [HIPAA-eligible service](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
@@ -38,9 +38,23 @@ In the [Verification Portal](https://portal.anthropic.com), you confirm which or
 * **The organization can’t turn on [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness).**
 * **Only [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) can remove the record.** Removing it can end the organization’s access to EFS and make its API requests fail.
 
-If your company has a BAA and already has access to EFS, decide where workloads that process PHI run. If your BAA coverage relies on a [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) arrangement, continue to use a Legacy ZDR workspace for them. Otherwise, use a separate organization with HIPAA readiness turned on. To check what your BAA covers, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+### If your company has or needs a BAA
 
-HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
+With a BAA, where you run EFS and workloads with PHI depends on [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary). To check what your BAA covers, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+| Your company has | Run EFS in | Run workloads with PHI in |
+| ----- | ----- | ----- |
+| Legacy ZDR that your BAA coverage relies on | A new organization | Your Legacy ZDR workspace, in an organization without the [no-PHI record](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi) |
+| Legacy ZDR that your BAA coverage doesn’t rely on | A new organization | A separate organization with HIPAA readiness turned on |
+| No Legacy ZDR | An organization with no PHI in any workspace | A separate organization with HIPAA readiness turned on |
+
+With Legacy ZDR, contact your Anthropic account team about the new organization before you accept the terms.
+
+<Warning>
+  With a BAA and Legacy ZDR, your current organization might already hold PHI, so keep the no-PHI record off it. Don’t answer **No** to its PHI question, don’t link it from another organization, and don’t request the record.
+</Warning>
+
+HIPAA readiness needs a BAA with Anthropic. With one, EFS is not currently available on Claude Models on Google Cloud (Google managed) or Amazon Bedrock. If you already use EFS there, ask your Anthropic account team before you turn on HIPAA readiness.
 
 ### Check your other choices
 
@@ -84,8 +98,6 @@ To set up Enterprise Frontier Safeguards, you need the following:
 * The Organization Admin role in the Claude Console.
 
 ## 1. Get access
-
-If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
 To get access on Claude Platform, an Organization Admin accepts the terms for your organization. Accepting the terms also enables an Organization Admin to turn off Anthropic Human Review. If your Anthropic account team has already given your organization access, skip this section.
 
@@ -142,7 +154,7 @@ If your organization has access, the [Programs](https://platform.claude.com/sett
 Some cases need another step:
 
 * If you can’t sign in to the Verification Portal or don’t see **Accept terms** there either, ask your Anthropic account team for access.
-* If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team.
+* If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team. If you have a BAA and Legacy ZDR, read [If your company has or needs a BAA](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#baa) first.
 * Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 
 ## 2. Add cloud resources
