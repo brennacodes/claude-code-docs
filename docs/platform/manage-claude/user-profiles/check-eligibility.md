@@ -6,6 +6,8 @@ description: Find out which end customers meet Anthropic's eligibility criteria 
 
 Before you offer zero data retention (ZDR) to your customers (“end customers”), check which of them are eligible. End customers are eligible if they meet Anthropic’s eligibility criteria. This check applies to [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). On the models it covers, you must use standard data retention for end customers who aren’t eligible.
 
+If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications) instead.
+
 First, check your end customers against Anthropic’s criteria. One way to check is Anthropic’s eligibility list, which you match against on your own systems. Then, [separate eligible traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) from other traffic. After you create user profiles, you also mark the eligible end customers.
 
 Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
@@ -207,6 +209,8 @@ The response holds the newest version:
 ```
 
 If this request returns a 404 error, check that you accepted the terms. Also check that the credential belongs to the organization that serves your end customers. Access can take a few minutes. If the error continues, or if the `data` list is empty, ask your account team.
+
+If your end customers [apply to Anthropic directly](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications), you don’t get the list, so the 404 error is expected.
 
 Then, [download that version’s file](https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download) with the `id` from the response:
 
@@ -647,6 +651,8 @@ To see whether you have Legacy ZDR, check a new workspace’s setting on the [Da
 ### If your end users can’t prompt the model
 
 End users are the people outside your company who use your product or service. If your end users can’t prompt the model, ask your account team how this check applies to you and how to separate that traffic.
+
+To classify each offering in your product by what end users can ask for and get back, see [Promptable and non-promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering).
 
 ### When there’s a new version
 
