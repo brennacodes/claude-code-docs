@@ -550,8 +550,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/claude-projects",
       "original_md_url": "https://code.claude.com/docs/en/claude-projects.md",
-      "hash": "b06484e95b82d037923670fad96f56258da3ea0eca19ca366ef93015e0d8db52",
-      "last_updated": "2026-12-16T21:01:49.930525"
+      "hash": "5660f9662755ba22154e4d63a29abd0e0582cc7209fa4fb04a9563a1cf3cfd49",
+      "last_updated": "2026-12-17T03:02:45.504651"
     },
     "claude-code/claude-security.md": {
       "source": "claude-code",
@@ -1078,8 +1078,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/memory",
       "original_md_url": "https://code.claude.com/docs/en/memory.md",
-      "hash": "dbef605750395591a44b2d4c02d9306bc5ecb142dd4f7c9693ecf7a3054581c2",
-      "last_updated": "2026-12-16T21:02:25.263128"
+      "hash": "817dc1867b19f5c532953ca36af6c216a25277771bdedefaca5d33a14c13fc61",
+      "last_updated": "2026-12-17T03:03:21.352685"
     },
     "claude-code/microsoft-foundry.md": {
       "source": "claude-code",
@@ -9449,6 +9449,22 @@
       "hash": "0a0090130b80fdb97b28e294e3471916c7d84e1c7d75eb57223ae035ee87ae16",
       "last_updated": "2026-12-17T00:15:57.359173"
     },
+    "platform/manage-claude/claude-tag-bundle-plugins.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins.md",
+      "hash": "6d404da35c74d11cf575e9365da5c7cee31019d233c3d3324b83024a731ae6d5",
+      "last_updated": "2026-12-17T03:13:19.787935"
+    },
+    "platform/manage-claude/claude-tag-bundle-repositories.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories.md",
+      "hash": "36dcbbdf47a4454483178eb3979b452ad6f450c1caa031f253bcb575f4392066",
+      "last_updated": "2026-12-17T03:13:20.381509"
+    },
     "platform/manage-claude/cmek.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
@@ -10184,6 +10200,14 @@
       "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags.md",
       "hash": "2efcc9075b3f56df10d5aa4c92e11d4cb83db063fac64b2020c84abaa54b20d7",
       "last_updated": "2026-12-17T00:16:52.747396"
+    },
+    "platform/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md": {
+      "source": "platform",
+      "source_name": "Claude Platform API",
+      "original_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags",
+      "original_md_url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags.md",
+      "hash": "de6842488d9c2195de3a15f4332de1a709cb933eee5365b100f7c586c713f26c",
+      "last_updated": "2026-12-17T03:14:16.190411"
     },
     "platform/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md": {
       "source": "platform",
@@ -11592,8 +11616,8 @@
       "name": "Claude Platform API",
       "sitemap_url": "https://platform.claude.com/sitemap.xml",
       "base_url": "https://platform.claude.com",
-      "pages_discovered": 1221,
-      "pages_fetched": 1218,
+      "pages_discovered": 1224,
+      "pages_fetched": 1221,
       "pages_failed": 3,
       "failed_pages": [
         "/docs/en/about-claude/use-case-guides/overview",
@@ -11603,15 +11627,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-17T00:18:37.114121",
-    "fetch_duration_seconds": 873.359591,
-    "total_files": 1447,
-    "total_successful": 1448,
+    "last_fetch_completed": "2026-12-17T03:16:01.048389",
+    "fetch_duration_seconds": 833.10625,
+    "total_files": 1450,
+    "total_successful": 1451,
     "total_failed": 3,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-17T00:18:37.114140",
+  "last_updated": "2026-12-17T03:16:01.048415",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
