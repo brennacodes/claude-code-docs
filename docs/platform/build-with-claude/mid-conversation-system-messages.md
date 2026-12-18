@@ -1181,7 +1181,7 @@ A request returns a 400 error with `error.details.error_code` set to `available_
 To add an [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) server partway through a conversation, send two beta headers:
 
 * `inline-tools-2026-09-15`
-* `mcp-client-2026-09-15`
+* `mcp-client-2026-09-15` or `mcp-client-2026-11-21`
 
 Send only one `mcp-client` header and check that [your platform accepts it](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#feature-availability).
 
