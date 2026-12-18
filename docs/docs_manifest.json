@@ -1054,8 +1054,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "f4bce69c58eba2fbcf3e3bbd3b3a3ca9e7f85179188011a897d11c7d8ceb53bb",
-      "last_updated": "2026-12-18T12:04:06.944116"
+      "hash": "ed2a43d27102d126c6b6ee14027612e2b85f93d53b9a8aacd1bfbea59f9a82f4",
+      "last_updated": "2026-12-18T15:02:21.972569"
     },
     "claude-code/mcp-quickstart.md": {
       "source": "claude-code",
@@ -11803,15 +11803,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-18T12:18:28.155186",
-    "fetch_duration_seconds": 931.803431,
+    "last_fetch_completed": "2026-12-18T15:16:03.836736",
+    "fetch_duration_seconds": 896.728859,
     "total_files": 1472,
     "total_successful": 1473,
     "total_failed": 3,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-18T12:18:28.155208",
+  "last_updated": "2026-12-18T15:16:03.836770",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
