@@ -367,19 +367,21 @@ If an eligible end customer serves Claude to their own customers, only their int
 How you separate the groups depends on the platform:
 
 * **The Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):** Use a separate workspace for each group.
-* **Amazon Bedrock:** Use a separate AWS account for each group, and send your account team the account IDs.
-* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your account team the project IDs.
-* **Microsoft Foundry:** Ask your account team how to separate the two groups.
+* **Amazon Bedrock:** Use a separate AWS account for each group, and send your Anthropic account team each group’s account IDs.
+* **Claude Models on Google Cloud (Google managed):** Use a separate Google Cloud project for each group, and send your Anthropic account team each group’s project numbers.
+* **Microsoft Foundry:** Use a separate Azure subscription for each group, with eligible end customers in one that [has Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention). Send your Anthropic account team each group’s subscription IDs.
 
 If your own usage is in the same organization as end-customer traffic, send it through a third workspace. If you plan to adopt [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), use a [separate organization](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) for your own usage instead, so you move your traffic only once. Plan that organization’s setup with your account team before you create it, because a new organization might start without [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
 
-With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, accepting the terms doesn’t turn on access with ZDR by itself.
+With [Legacy ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), accepting the terms in the Verification Portal turns on access to these models with ZDR for your workspaces.
 
 <Warning>
   When access is on, it covers every workspace without 30-day retention in the organization that serves your end customers, including the Default Workspace. So set up the workspace for end customers who aren’t eligible before you send their requests to these models.
 </Warning>
 
 On any cloud platform, contact your Anthropic account team before you accept the terms, because they might need to set up access first. Wait for them to confirm that access with ZDR is on before you move eligible traffic to that platform.
+
+On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription. It can turn on any time after you accept the terms. If end customers who aren’t eligible already use these models there, move their traffic before you accept.
 
 These steps set up workspaces on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed):
 
