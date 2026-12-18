@@ -416,14 +416,6 @@
       "hash": "b8cb7cf4b207d3616817d11c859f4325ad2a5fdf7f66910b6f7bdd0725049086",
       "last_updated": "2026-12-11T21:01:49.542994"
     },
-    "claude-code/champion-kit.md": {
-      "source": "claude-code",
-      "source_name": "Claude Code",
-      "original_url": "https://code.claude.com/docs/en/champion-kit",
-      "original_md_url": "https://code.claude.com/docs/en/champion-kit.md",
-      "hash": "808f2a172e5149968cb3a4ed63f4616019317e8e3c68542308d3e77effa85798",
-      "last_updated": "2026-12-16T00:04:59.382397"
-    },
     "claude-code/changelog.md": {
       "source": "claude-code",
       "source_name": "Claude Code Changelog",
@@ -11791,8 +11783,8 @@
       "name": "Claude Code",
       "sitemap_url": "https://code.claude.com/docs/sitemap.xml",
       "base_url": "https://code.claude.com",
-      "pages_discovered": 229,
-      "pages_fetched": 229,
+      "pages_discovered": 228,
+      "pages_fetched": 228,
       "pages_failed": 0,
       "failed_pages": []
     },
@@ -11811,15 +11803,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-18T00:20:26.962121",
-    "fetch_duration_seconds": 950.788771,
-    "total_files": 1473,
-    "total_successful": 1474,
+    "last_fetch_completed": "2026-12-18T03:16:13.528984",
+    "fetch_duration_seconds": 841.144533,
+    "total_files": 1472,
+    "total_successful": 1473,
     "total_failed": 3,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-18T00:20:26.962146",
+  "last_updated": "2026-12-18T03:16:13.529011",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
