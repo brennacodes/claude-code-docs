@@ -401,7 +401,7 @@ For credentials, the client uses what you pass when you create it. Otherwise, th
 
 ## Supported models
 
-Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](https://platform.claude.com/docs/en/models/overview). Claude Fable 5.2 and Claude Mythos 5.2 aren’t available in Claude in Amazon Bedrock. Amazon Bedrock serves them on the `bedrock-runtime` endpoint only. For their model IDs, see [API model IDs](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
+Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For model capabilities and behaviors, see [Models overview](https://platform.claude.com/docs/en/models/overview).
 
 | Model | Model ID | Access |
 | :---- | :---- | :---- |
@@ -417,6 +417,8 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Open |
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | [See Access](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#access) |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5` | Open |
+
+If the table doesn’t list your model, check the [models on the `bedrock-runtime` endpoint](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). For example, Amazon Bedrock serves Claude Fable 5.2 and Claude Mythos 5.2 on that endpoint only. To see which endpoint serves each model, see [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) in the AWS documentation.
 
 Use the latest version of Claude Code with Claude in Amazon Bedrock; run `claude update` to upgrade.
 
