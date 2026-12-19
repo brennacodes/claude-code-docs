@@ -609,7 +609,7 @@ A request that combines `mcp-client-2026-11-21` with another `mcp-client` header
 
 ## Pin an MCP server’s tool list (beta)
 
-An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` or `mcp-client-2026-11-21` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation.
+An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` or `mcp-client-2026-11-21` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation. If an unpinned list changes, the next request can fail the [prefix check on thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks) and get a 400 error.
 
 Send only [one MCP beta header](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-beta-headers) that your platform accepts.
 

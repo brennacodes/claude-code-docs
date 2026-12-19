@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Without a message thread, async tools add no storage of their own. On a message thread, which isn't ZDR eligible, the thread's own retention applies to the whole conversation, running calls included.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Without a message thread, async tools add no storage of their own. On a message thread, which isn't ZDR eligible, the thread's own retention applies to the whole conversation, running calls included.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -101,7 +101,7 @@ On the Claude API, to check a model in code before you send a request, read its 
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Without a message thread, async tools add no storage of their own. On a message thread, which isn’t ZDR eligible, the thread’s own retention applies to the whole conversation, running calls included. | — |
 
 Applicable endpoints:

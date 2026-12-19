@@ -814,9 +814,16 @@ On a streaming request, the retry occurs on the same stream, and nothing you hav
 
 On a non-streaming request, a mid-output decline behaves differently: the response omits the declined model’s partial output, and the fallback model answers without that output as context. The result looks like a decline before any output, with the `fallback` block first. The declined attempt and its output tokens still appear in `usage.iterations`.
 
-<Note>
-  **Declines during tool use:** completed tool work does not block fallback. When a decline fires after server tools (for example, web search or code execution) have finished executing within a request, the fallback attempt proceeds: the completed tool results carry over, and the fallback model can keep invoking server tools. The one case that does not retry is a streaming decline that fires while a tool-use block of any type (a client tool, a server tool, or an MCP tool call) is still open on the stream: that refusal is returned directly, and if the `fallback-credit-2026-07-01` header is set it still carries a credit token redeemable by continuing the partial response. Non-streaming requests are unaffected; the API clears the partial work and retries before responding.
-</Note>
+### Declines during tool use
+
+You receive the refusal, with no further fallback attempt, in these cases:
+
+* The model calls a server tool (for example, web search or code execution) or an MCP tool and declines after the tool runs in the same request. This applies with or without streaming.
+* On a stream, the model declines while a client, server, or MCP tool-use block is still open.
+
+The refusal usually carries a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token for a retry that you send yourself.
+
+Tool calls from earlier requests don’t block fallback. In other cases, a non-streaming request falls back even when the decline cuts off a tool call. The API clears the partial work and retries before responding.
 
 ### Billing and rate limits
 
