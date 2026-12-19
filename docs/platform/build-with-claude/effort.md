@@ -38,7 +38,7 @@ featureMetadata:
 **API support**: Usage differs by product.
 
 * **Messages API**: Set `output_config.effort` on the request. With no value, the model’s default level applies.
-* **Managed Agents**: Set `effort` on the agent’s model object, or in a session’s model override. With no value, Managed Agents fills in the model’s default.
+* **Managed Agents**: Set `effort` on the agent’s model object, or in a session’s model override. With no value, a default level applies, which for some models differs from the Messages API default.
 
 The effort parameter lets you control how many tokens Claude spends when responding to requests. You can trade off between response thoroughness and token efficiency with a single model.
 
@@ -511,7 +511,7 @@ Effort is available on select models and eligible for zero data retention and HI
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
 * Availability: Always on
-* Usage: Set `effort` on the agent’s model object, or in a session’s model override. With no value, Managed Agents fills in the model’s default.
+* Usage: Set `effort` on the agent’s model object, or in a session’s model override. With no value, a default level applies, which for some models differs from the Messages API default.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
