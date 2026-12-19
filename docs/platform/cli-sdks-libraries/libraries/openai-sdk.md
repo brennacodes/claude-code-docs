@@ -516,10 +516,8 @@ OpenAI SDK compatibility is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
