@@ -342,11 +342,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 21, 2026: [Claude Academy enrollments in the Admin API](https://platform.claude.com/docs/en/release-notes/overview#academy-enrollments) — Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them.
   * December 18, 2026: [Images from MCP tools](https://platform.claude.com/docs/en/release-notes/overview#mcp-tool-images-beta) — We’ve launched images from MCP tools in beta for the MCP connector.
   * December 18, 2026: [TLS certificates are changing to P-384 keys](https://platform.claude.com/docs/en/release-notes/overview#p-384-tls-certificates) — The TLS certificates for the Claude API, Claude Console, and claude.ai are changing to P-384 keys.
   * December 18, 2026: [Git-synced plugin updates can wait for their content scan](https://platform.claude.com/docs/en/release-notes/overview#plugins-api-synced-updates-wait-for-scan) — Git-synced updates to organization-owned plugins can now wait for their content scan while members keep the version they have.
   * December 17, 2026: [Enterprise Frontier Safeguards for your customers](https://platform.claude.com/docs/en/release-notes/overview#enterprise-frontier-safeguards-for-your-customers) — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers.
-  * December 16, 2026: [OpenTelemetry export is out of beta](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

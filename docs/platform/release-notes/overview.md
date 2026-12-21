@@ -12,6 +12,10 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 21, 2026
+
+* Claude Enterprise organizations can now use the Admin API to read which members took which [Claude Academy](https://academy.claude.com) courses and who completed them. The endpoint takes an Enterprise Admin API key with the `read:academy` scope. It isn’t available to organizations with HIPAA readiness enabled. See [Read Claude Academy enrollments with the Admin API](https://platform.claude.com/docs/en/manage-claude/academy-enrollments).
+
 ### December 18, 2026
 
 * We’ve launched images from MCP tools in beta for the MCP connector. With the `mcp-client-2026-11-21` beta header, Claude receives the images that a tool returns, and the response includes them in the `mcp_tool_result` block. See [Get images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-tool-images).

@@ -582,7 +582,7 @@ This path also requires an EKS cluster with an [IAM OIDC provider enabled](https
             sources:
               - serviceAccountToken:
                   audience: https://api.anthropic.com
-                  expirationSeconds: 3600
+                  expirationSeconds: 600
                   path: token
       containers:
         - name: app
@@ -617,8 +617,9 @@ This path also requires an EKS cluster with an [IAM OIDC provider enabled](https
         "namespace": "inference",
         "serviceaccount": { "name": "inference-worker", "uid": "..." }
       },
-      "exp": 1775527120,
-      "iat": 1775523520
+      "exp": 1775524120,
+      "iat": 1775523520,
+      "jti": "..."
     }
     ```
 
@@ -655,7 +656,7 @@ The wizard creates these resources for you. Use the following values whether you
   "target": { "type": "service_account", "service_account_id": "svac_..." },
   "workspace_id": "wrkspc_...",
   "oauth_scope": "workspace:developer",
-  "token_lifetime_seconds": 600
+  "token_lifetime_seconds": 3600
 }
 ```
 

@@ -45,7 +45,7 @@ spec:
         sources:
           - serviceAccountToken:
               audience: https://api.anthropic.com
-              expirationSeconds: 3600
+              expirationSeconds: 600
               path: token
   containers:
     - name: app
@@ -116,7 +116,7 @@ In `inline` mode, Anthropic only compares the `issuer_url` against the JWT’s `
   },
   "workspace_id": "wrkspc_...",
   "oauth_scope": "workspace:developer",
-  "token_lifetime_seconds": 600
+  "token_lifetime_seconds": 3600
 }
 ```
 

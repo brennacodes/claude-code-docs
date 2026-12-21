@@ -37,7 +37,7 @@ If you offer EFS to your customers, don’t open the portal from your internal o
   Check which organization you’re signed in to, because you can’t move the account to another one yourself.
 </Warning>
 
-Sign in to the [Verification Portal](https://portal.anthropic.com). If you sign in to the Claude Console through AWS or Google Cloud, click **Open Verification Portal** on the Console’s [Programs](https://platform.claude.com/settings/programs) page instead. If your company has no Anthropic organization, create a free account in the portal, and select **Company or organization**.
+Sign in to the [Verification Portal](https://portal.anthropic.com). If you sign in to the Claude Console through AWS or Google Cloud, click **Open Verification Portal** on the Console’s [Grants or Programs](https://platform.claude.com/settings/grants) page instead. If your company has no Anthropic organization, create a free account in the portal and select **Company or organization**.
 
 The current organization’s name is at the bottom of the portal’s sidebar, and you can click it to select another. Which organization to link from depends on why you link:
 
