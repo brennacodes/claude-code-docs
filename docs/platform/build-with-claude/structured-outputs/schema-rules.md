@@ -15,8 +15,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -70,9 +72,11 @@ These features return a 400 error with details:
 * Array constraints beyond `minItems` of 0 or 1
 * `additionalProperties` set to anything other than `false` (see [Objects with arbitrary keys](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#objects-with-arbitrary-keys))
 
+On models later than Claude 5.5, [more keywords return an error](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords).
+
 The API accepts `minLength` and `maxLength` but doesn’t enforce them, so check string lengths in your own code.
 
-The API also accepts a reference to the root schema (`"$ref": "#"`) outside `$defs` and `definitions`. Claude can’t nest a value there, so the output has an empty or invalid value, with no error. To return a tree, use a flat array in which each item names its parent.
+The API also accepts a reference to the root schema (`"$ref": "#"`) outside `$defs` and `definitions`. On Claude 5.5 and earlier models, Claude can’t nest a value there, so the output has an empty or invalid value, with no error. To return a tree, use a flat array in which each item names its parent.
 
 Most SDK helpers can [transform a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) that uses unsupported constraints.
 
@@ -122,6 +126,8 @@ If you don’t know the keys in advance, use an array instead. Give each item a 
 
 ## Property ordering
 
+This section describes Claude 5.5 and earlier models. For later models, see [Responses on later models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#responses).
+
 Claude writes properties in the order that your schema lists them, whether they’re required or optional. It can skip an optional property, and it can’t go back to that property after it writes a later one.
 
 In this schema, the optional `notes` comes before the required properties:
@@ -158,7 +164,7 @@ Structured outputs work by compiling your JSON schemas into a grammar. More comp
 
 ### Explicit limits
 
-The following limits apply to all requests with `output_config.format` or `strict: true`:
+The following limits apply to Claude 5.5 and earlier models. On later models, the only complexity limits are 256 strict tools per request and the [additional internal limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#additional-internal-limits).
 
 | Limit | Value | Description |
 | ----- | ----- | ----- |
@@ -175,6 +181,8 @@ Additional internal limits apply to the compiled grammar size. Features such as 
 A request that exceeds the internal limits returns a 400 error with the message `Schema is too complex for compilation.` The error means that the combined complexity of your schemas exceeds what can be efficiently compiled. As a final limit, the API also enforces a **compilation timeout of 180 seconds**. Schemas that pass all explicit checks but produce very large compiled grammars might reach it. To fix either one, [reduce your schema’s complexity](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#tips-for-reducing-schema-complexity).
 
 ## Grammar compilation and caching
+
+This section describes Claude 5.5 and earlier models. For later models, see [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation) in Structured outputs on later models.
 
 The API compiles each schema into a grammar and caches it:
 

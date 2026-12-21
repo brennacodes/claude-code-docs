@@ -98,6 +98,14 @@ The simulator pane is interactive, not only a viewer. While Claude works, or bet
 
 If the pane's **View** menu lists **Frame rate** and **Resolution**, use them to tune the video stream from the simulator. Lower either setting if the pane strains your Mac. Both settings change how the pane displays the device, not how the app runs.
 
+To show Claude which element of your app's screen you mean, such as a button or a label, add the element to your message. These steps require Claude Desktop v18.58791.0 or later:
+
+1. In the controls under the device, click the **Select element** button. If the pane is too narrow to show the button, open the **More actions** menu under the device and click the **Select element** option.
+2. Click the element on the device screen, then click the **Add to chat** button in the card that opens.
+3. To tap and swipe in the app again, click the **Select element** button or menu option a second time.
+
+When you send your message, Claude receives details of each element you added, such as a picture of it and its accessibility label and value.
+
 You and Claude drive the same device, so your taps change the app state Claude sees. To have Claude check a specific screen, tap through to it, then ask. While Claude is driving the device, the pane shows a **Claude is using this device** badge above the screen; hold off tapping until the badge clears, so the result reflects the app rather than your input.
 
 ### Minimize or close the simulator pane

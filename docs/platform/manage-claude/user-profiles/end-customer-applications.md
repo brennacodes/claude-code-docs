@@ -21,9 +21,10 @@ Some cases take a different route:
 
 Refer only end customers who need ZDR and are likely to qualify.
 
-The application is for an end customer that meets both of these conditions:
+The application is for an end customer that meets all of these conditions:
 
 * It’s an established company that Anthropic can verify from public records.
+* It has a direct agreement with you.
 * It uses your product for its own internal business use.
 
 A company that buys API access from you (a `passthrough` user profile) can’t get ZDR this way. See [Decide who gets a user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile).
@@ -199,4 +200,4 @@ Tell the end customer first. Then, move their requests to the workspace with 30-
 
 Contact your account team before step 2, because they might need to set up access first. You still create user profiles and links from an organization on the Claude API. On Claude Models on Google Cloud (Google managed), [keep ZDR off the project](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#keep-zdr-off-a-google-cloud-project) that serves end customers who aren’t approved.
 
-On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, you also need linked Google Cloud projects or AWS accounts, which you can’t unlink yourself. Link the ones that [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) names. On Microsoft Foundry, ask your account team to [link your Foundry organization](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry). On all three, ZDR can cover the whole account, project, or subscription, so ask your account team how to send approved traffic.
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, you also need linked Google Cloud projects or AWS accounts, which you can’t unlink yourself. Link the ones that [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms) names. On Microsoft Foundry, ask your account team to [link your Foundry organization](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#microsoft-foundry). On all three, ZDR can cover the whole account, project, or subscription, so ask your account team how to send approved traffic. To turn on ZDR on Amazon Bedrock, see [Set up ZDR for your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr).
