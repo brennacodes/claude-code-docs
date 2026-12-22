@@ -670,6 +670,7 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
   * [Automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching)
   * [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)
   * [Explicit cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#explicit-cache-breakpoints)
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) (Beta)
 * [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware)
 * [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results)
 * [Streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)

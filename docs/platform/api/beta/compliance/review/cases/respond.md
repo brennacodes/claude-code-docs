@@ -147,6 +147,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `determination: BetaComplianceReviewDetermination`

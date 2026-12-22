@@ -153,6 +153,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaSelfHostedWorkHeartbeatResponse object`

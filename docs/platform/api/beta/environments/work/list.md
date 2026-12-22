@@ -153,6 +153,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaSelfHostedWorkListResponse object`

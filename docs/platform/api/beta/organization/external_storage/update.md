@@ -141,6 +141,8 @@ Rename External Storage or clear its name, in any status.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `display_name: string or null`

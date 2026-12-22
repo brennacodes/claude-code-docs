@@ -147,6 +147,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaClaudeTagBundle`

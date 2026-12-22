@@ -145,6 +145,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaComplianceReviewCase object`

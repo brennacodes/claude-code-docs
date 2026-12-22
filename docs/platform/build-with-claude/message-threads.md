@@ -660,6 +660,8 @@ A thread is append-only, and each response `id` can be continued once. Always co
 
 If a response stops with [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn), resume it with a continue request from that response’s `id` and an empty `messages` list (`"messages": []`). If that request returns a 404 error, replay the full conversation, including the paused response, in a new create request. Don’t send a new `user` message while the turn is paused: the API rejects it. With the SDK thread helper, call `send()` (go, csharp: `Send()`; ruby: `send_message()`) with no messages: the helper sends this request and replays on a 404 error.
 
+If the request enables Resumable Messages, which are in beta, other steps apply after a `max_tokens`, `server_timeout`, or `pause_turn` stop. Follow [Message threads](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#message-threads) in Resumable Messages with other features.
+
 ### Change a create-only or fixed field
 
 To change a create-only or fixed field, start a new thread: send the full conversation in a create request with the new values.

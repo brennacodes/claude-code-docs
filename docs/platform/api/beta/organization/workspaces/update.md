@@ -139,6 +139,8 @@ Update Workspace
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `data_residency: optional BetaDataResidencyUpdateConfig or null`

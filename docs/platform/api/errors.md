@@ -726,6 +726,8 @@ If you don’t need to process events incrementally, the SDK can consume the str
 
 See [Get the final message without handling events](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events) for more details.
 
+If a request can reach the server’s time limit, you can enable Resumable Messages, which are in beta. A request that reaches the limit then ends in a 200 response with `stop_reason: "server_timeout"` instead of a `timeout_error`. To enable them, see [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption). For the limit and the exceptions, see [Server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout).
+
 ## Common validation errors
 
 ### Prefill not supported

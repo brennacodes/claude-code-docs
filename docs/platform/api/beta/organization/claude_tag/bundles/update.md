@@ -141,6 +141,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `instructions: optional string or null`

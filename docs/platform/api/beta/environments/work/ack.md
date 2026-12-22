@@ -143,6 +143,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaSelfHostedWork object`

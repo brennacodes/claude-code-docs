@@ -141,6 +141,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaTelemetryDestinationTestResponse object`

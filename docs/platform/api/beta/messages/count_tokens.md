@@ -139,6 +139,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `"anthropic-user-profile-id": optional string`
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -3837,6 +3839,26 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       Remaining tokens in the budget. Use this to track usage across contexts when implementing compaction client-side. Defaults to total if not provided.
 
       minimum: 0
+
+- `resumption: optional BetaResumptionParam or null`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
+  - `BetaResumptionEnabled object`
+
+    Pause the turn at a limit.
+
+    - `type: "enabled"`
+
+    - `token: optional string or null`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `BetaResumptionDisabled object`
+
+    End the response at a limit.
+
+    - `type: "disabled"`
 
 - `speed: optional "standard" or "fast" or null`
 

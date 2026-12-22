@@ -50,7 +50,7 @@ Use fallback credit when you:
 * Cache long conversations or system prompts
 * Want the second model to continue an answer instead of starting over
 
-Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) or [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) when you don’t need custom logic. Both apply the credit for you.
+Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) or [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) when you don’t need custom logic. Both apply the credit for you. [Resume on another model](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#retry-on-another-model) when your requests use Resumable Messages. Its token gives the same credit.
 
 Fallback credit is available only on the Messages API. With Managed Agents, handle the refused turn as [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#managed-agents) describes.
 
@@ -660,6 +660,7 @@ A token that fails returns a 400 error by default. To get the answer at the norm
 * **Server tools:** After server tools have run, the token works only when you continue the response. A retry without it runs and bills those tools again.
 * **Cost:** The credit covers only what was read from the cache. [Fallback credit pricing](https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing) has the details.
 * **Conflicts:** The retry can’t set `fallbacks`, and [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) neither returns nor redeems tokens.
+* **Resumable Messages:** A request that turns on `resumption` can’t send `fallback_credit_token`, and its refusals return `null` in `fallback_credit_token` and `fallback_has_prefill_claim`.
 
 ## More on fallback credit
 
