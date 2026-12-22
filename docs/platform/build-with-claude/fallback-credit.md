@@ -143,8 +143,7 @@ Send the beta on both requests. On a refusal, send the same request to a [permit
   };
 
   var response = await client.Beta.Messages.Create(request);
-  if (response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { } details)
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
   {
       var retry = request with { Model = Model.ClaudeOpus4_8 };
       if (details.FallbackCreditToken is string token)
@@ -202,7 +201,7 @@ Send the beta on both requests. On a refusal, send the same request to a [permit
       .build();
 
   BetaMessage response = client.beta().messages().create(request);
-  if (response.stopDetails().orElse(null)
+  if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
           instanceof BetaRefusalStopDetails details) {
       MessageCreateParams.Builder retry = request.toBuilder()
           .model(Model.CLAUDE_OPUS_4_8);
@@ -397,8 +396,7 @@ When `fallback_has_prefill_claim` is `true`, add the refused `content` as one as
   }
 
   var response = await client.Beta.Messages.Create(request);
-  if (response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { } details)
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
   {
       var retry = request with { Model = Model.ClaudeOpus4_8 };
       if (details.FallbackCreditToken is string token)
@@ -499,7 +497,7 @@ When `fallback_has_prefill_claim` is `true`, add the refused `content` as one as
           .build();
 
       BetaMessage response = client.beta().messages().create(request);
-      if (response.stopDetails().orElse(null)
+      if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
               instanceof BetaRefusalStopDetails details) {
           MessageCreateParams.Builder retry = request.toBuilder()
               .model(Model.CLAUDE_OPUS_4_8);

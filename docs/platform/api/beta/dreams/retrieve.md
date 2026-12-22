@@ -427,3 +427,24 @@ curl https://api.anthropic.com/v1/dreams/$DREAM_ID \
   }
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/dreams/$DREAM_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: dreaming-2026-04-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/dreams/$DREAM_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: dreaming-2026-04-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
+```

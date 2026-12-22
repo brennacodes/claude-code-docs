@@ -79,7 +79,7 @@ Two event fields tell you what to keep:
 * **`incomplete` on `content_block_stop`:** `true` when the block is incomplete. Leave that block out of `content`. A stream doesn’t fill `incomplete_content`.
 * **`replayed` on `content_block_delta`:** `true` when the paused response already returned this output.
 
-The SDK’s streaming helpers don’t read `incomplete`, so build each response from its events yourself, as [SDK helpers](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#sdk-helpers) describes.
+The SDK’s streaming helpers move an incomplete block from `content` to `incomplete_content`.
 
 The paused stream ends with these events. The token is in `message_delta`:
 

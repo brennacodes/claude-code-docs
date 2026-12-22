@@ -40,13 +40,21 @@ Resumable Messages are in beta. This is a beta feature, provided under your agre
 
 ## SDK helpers
 
-The SDK doesn’t have the `resumption` or `server_timeout_minutes` field that the API reference lists. These rules apply when you [resume a turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) with the SDK:
+The SDK accepts `resumption` in its beta Messages methods. These rules apply when you [resume a turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) with the SDK:
 
-* Send a missing field as an undocumented request parameter, as your language’s page in [Client SDKs](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks) describes. In C#, pass the whole request body to `MessageCreateParams.FromRawUnchecked()` instead.
-* Read the token and the blocks from the response’s raw JSON. The SDK can change a block that it serializes again.
-* Build a streamed response from its events yourself. The streaming helpers don’t read the [`incomplete` field](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events).
-* Stream with `create(stream=True)` in Python and `stream_raw()` in Ruby. In those SDKs, `stream()` removes `incomplete` from its events.
-* Don’t enable Resumable Messages with a [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner), the [thread helper](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-handles), or the [fallback middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback).
+* Without automatic resuming, a [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) stops at `max_tokens` or the server timeout.
+* To resume on the [thread helper](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-handles), start the thread’s tool runner again or send a request with no messages.
+* The [fallback middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) returns an error for a request that enables Resumable Messages. Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) where it is available.
+
+These rules apply when the client has the [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) that [resumes automatically](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-automatically):
+
+* The tool runner and the thread helper resume a turn for you.
+* When a turn reaches your limit or has no token, you get the turn as it is. An incomplete block is in [`incomplete_content`](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#response-fields), and `content` can be empty.
+* If a resuming request fails, the call returns its error and no token, so start the turn again.
+* `usage` is the total of the turn. If more than one model served the turn, `usage` covers the last one, and `usage.iterations` covers them all.
+* Automatic resuming doesn’t apply to token counting, the Message Batches API, or requests where you set `thread` (csharp, go: `Thread`) without the thread helper.
+* Automatic resuming doesn’t work with the fallback middleware.
+* Only the first request of a turn can [fall back on the server](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#server-side-fallback).
 
 ## Client tools
 

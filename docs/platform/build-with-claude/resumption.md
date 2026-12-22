@@ -60,18 +60,195 @@ A sequence between your application and the Claude API, in this order. 1. Your a
 
 The API replays incomplete blocks when you resume, so you don’t send them back. A resuming request can pause too: a turn can take several resuming requests when the output is large compared to `max_tokens` or the server timeout.
 
+## Resume automatically
+
+The SDK can resume for you. Pass `BetaAutoResumeMiddleware` (typescript: `betaAutoResumeMiddleware()`; csharp: `BetaAutoResumeHandler`; go: `betaresumption.WithResumes()`; java: `BetaAutoResumeInterceptor`; rust: `beta_max_resumes()`) when you create the client, with a limit on the resuming requests of each turn. For requests through `client.beta.messages` (csharp, go: `client.Beta.Messages`; java, rust: `client.beta().messages()`; php: `$client->beta->messages`), the SDK enables Resumable Messages, sends the beta header, and returns the output of all the requests as one response. Its stream doesn’t repeat the output from before a pause. The API bills each of those requests. The points to check in [Resume a turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) apply too, and [SDK helpers](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#sdk-helpers) lists the rules.
+
+<CodeGroup exclude="shell:cURL, shell:CLI">
+  ```python Python
+  from anthropic import Anthropic, BetaAutoResumeMiddleware
+
+  client = Anthropic(middleware=[BetaAutoResumeMiddleware(max_resumes=3)])
+
+  with client.beta.messages.stream(
+      model="claude-opus-5-6",
+      max_tokens=32768,
+      messages=[{"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}],
+  ) as stream:
+      response = stream.get_final_message()
+
+  print(response.stop_details)
+  ```
+
+  ```typescript TypeScript
+  import { betaAutoResumeMiddleware } from "@anthropic-ai/sdk";
+
+  const client = new Anthropic({
+    middleware: [betaAutoResumeMiddleware({ maxResumes: 3 })]
+  });
+
+  const stream = client.beta.messages.stream({
+    model: "claude-opus-5-6",
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }]
+  });
+
+  const response = await stream.finalMessage();
+  console.log(response.stop_details);
+  ```
+
+  ```csharp C#
+  using Anthropic.Helpers;
+  using Anthropic.Models.Beta.Messages;
+  using Model = Anthropic.Models.Messages.Model;
+
+  AnthropicClient client = new() { Handlers = [new BetaAutoResumeHandler(maxResumes: 3)] };
+
+  var stream = client.Beta.Messages.CreateStreaming(
+      new MessageCreateParams
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 32768,
+          Messages =
+          [
+              new BetaUserMessageParam { Content = "Write a 30,000-word guide to SQL indexes." },
+          ],
+      }
+  );
+
+  var response = await stream.Aggregate();
+  Console.WriteLine(response.StopDetails);
+  ```
+
+  ```go Go
+  import (
+  	// ...
+  	"github.com/anthropics/anthropic-sdk-go/v2/lib/betaresumption"
+  )
+
+  func main() {
+  	client := anthropic.NewClient(betaresumption.WithResumes(3))
+  	ctx := context.Background()
+
+  	stream := client.Beta.Messages.NewStreaming(ctx, anthropic.BetaMessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 32768,
+  		Messages: []anthropic.BetaMessageParam{
+  			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Write a 30,000-word guide to SQL indexes.")),
+  		},
+  	})
+
+  	response := anthropic.BetaMessage{}
+  	for stream.Next() {
+  		if err := response.Accumulate(stream.Current()); err != nil {
+  			log.Fatal(err)
+  		}
+  	}
+  	if err := stream.Err(); err != nil {
+  		log.Fatal(err)
+  	}
+
+  	fmt.Println(response.StopDetails.RawJSON())
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.helpers.BetaAutoResumeInterceptor;
+  import com.anthropic.helpers.BetaMessageAccumulator;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  void main() {
+      var client = AnthropicOkHttpClient.builder()
+          .fromEnv()
+          .addInterceptor(BetaAutoResumeInterceptor.builder().maxResumes(3).build())
+          .build();
+
+      var request = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_6)
+          .maxTokens(32768)
+          .addUserMessage("Write a 30,000-word guide to SQL indexes.")
+          .build();
+
+      var accumulator = BetaMessageAccumulator.create();
+      try (var stream = client.beta().messages().createStreaming(request)) {
+          stream.stream().forEach(accumulator::accumulate);
+      }
+
+      accumulator.message().stopDetails().ifPresent(IO::println);
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Lib\Middleware\BetaAutoResumeMiddleware;
+  use Anthropic\Lib\Streaming\MessageAccumulator;
+
+  $client = new Client(
+      requestOptions: ['middleware' => [new BetaAutoResumeMiddleware(maxResumes: 3)]],
+  );
+
+  $stream = $client->beta->messages->createStream(
+      maxTokens: 32768,
+      messages: [['role' => 'user', 'content' => 'Write a 30,000-word guide to SQL indexes.']],
+      model: Model::CLAUDE_OPUS_5_6,
+  );
+
+  $accumulator = MessageAccumulator::forBetaMessages();
+  foreach ($stream as $event) {
+      $accumulator->accumulate($event);
+  }
+
+  echo json_encode($accumulator->message()->stopDetails), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(
+    middleware: [Anthropic::BetaAutoResumeMiddleware.new(max_resumes: 3)]
+  )
+
+  response = client.beta.messages.stream(
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }]
+  ).accumulated_message
+
+  puts response.stop_details
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::messages::{BetaMessageParam, MessageCreateParams};
+  use anthropic::types::messages::Model;
+
+  let client = anthropic::ClientBuilder::from_env()
+      .beta_max_resumes(3)
+      .build()?;
+
+  let question = BetaMessageParam::user("Write a 30,000-word guide to SQL indexes.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(32_768)
+      .add_message(question)
+      .build();
+
+  let call = client.beta().messages().create_stream(params);
+  let response = call.accumulate().await?.final_message().await?;
+  println!("{:?}", response.stop_details);
+  ```
+</CodeGroup>
+
+The response can be unfinished if the turn reaches your limit or gets no token. Check it as [Handle the last response](https://platform.claude.com/docs/en/build-with-claude/resumption#handle-the-last-response) describes.
+
 ## Resume a turn
 
-Send a request that enables Resumable Messages, then send back the token of each paused response until the turn ends. Check these points first:
+Without automatic resuming, send a request that enables Resumable Messages, then send back the token of each paused response until the turn ends. Check these points first, even if the SDK resumes for you:
 
 * **Credentials:** On the Claude API, sign in with the CLI, as [Interactive sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication#interactive-login) describes. The requests on this page [take their access token from that sign-in](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting#authenticate-curl-requests-with-cli-credentials). [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication) lists other credentials.
 * **Cloud platforms:** On a cloud platform, use that platform’s credentials, and read [Cloud platforms](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#cloud-platforms) first. Some of its rules prevent a lost token or a higher cost.
-* **SDK:** The SDK doesn’t have the `resumption` field, so the examples use cURL. If you use the SDK, read [SDK helpers](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#sdk-helpers) first. Some helpers don’t work with Resumable Messages.
+* **SDK:** The SDK can [resume automatically](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-automatically). If you use the SDK, read [SDK helpers](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#sdk-helpers) first. Some helpers don’t work with Resumable Messages.
 * **Client timeout:** If your client limits the time of a whole request, set that timeout to the [server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout) or higher, so that it waits for the response.
 
 ### Send the first request
 
-Send the `resumption-2026-10-08` [beta header](https://platform.claude.com/docs/en/api/beta-headers) and `"resumption": {"type": "enabled"}`, with no token. Stream each request, as you do other [long requests](https://platform.claude.com/docs/en/api/errors#long-requests). Build each response from its [stream events](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events), and leave a block out of `content` if it closes with `incomplete: true`.
+Send the `resumption-2026-10-08` [beta header](https://platform.claude.com/docs/en/api/beta-headers) and `"resumption": {"type": "enabled"}`, with no token. Stream each request, as you do other [long requests](https://platform.claude.com/docs/en/api/errors#long-requests). Build each response from its [stream events](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events), and leave a block out of `content` if it closes with `incomplete: true`. With the SDK, read the [final message](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events) instead. It has the same fields as a response without streaming.
 
 <CodeGroup>
   ```bash cURL
@@ -90,6 +267,187 @@ Send the `resumption-2026-10-08` [beta header](https://platform.claude.com/docs/
       ],
       "resumption": {"type": "enabled"}
     }'
+  ```
+
+  ```bash CLI
+  # The CLI prints the stream events. The token is in the message_delta event.
+  ant beta:messages create \
+    --beta resumption-2026-10-08 \
+    --stream \
+    --model claude-opus-5-6 \
+    --max-tokens 32768 \
+    --message '{role: user, content: "Write a 30,000-word guide to SQL indexes."}' \
+    --resumption '{type: enabled}'
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  with client.beta.messages.stream(
+      model="claude-opus-5-6",
+      max_tokens=32768,
+      messages=[{"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}],
+      resumption={"type": "enabled"},
+      betas=["resumption-2026-10-08"],
+  ) as stream:
+      response = stream.get_final_message()
+
+  print(response.stop_details)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const stream = client.beta.messages.stream({
+    model: "claude-opus-5-6",
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }],
+    resumption: { type: "enabled" },
+    betas: ["resumption-2026-10-08"]
+  });
+
+  const response = await stream.finalMessage();
+  console.log(response.stop_details);
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+  using Model = Anthropic.Models.Messages.Model;
+
+  AnthropicClient client = new();
+
+  var stream = client.Beta.Messages.CreateStreaming(
+      new MessageCreateParams
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 32768,
+          Messages =
+          [
+              new BetaUserMessageParam { Content = "Write a 30,000-word guide to SQL indexes." },
+          ],
+          Resumption = new BetaResumptionEnabled(),
+          Betas = [AnthropicBeta.Resumption2026_10_08],
+      }
+  );
+
+  var response = await stream.Aggregate();
+  Console.WriteLine(response.StopDetails);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+  ctx := context.Background()
+
+  stream := client.Beta.Messages.NewStreaming(ctx, anthropic.BetaMessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_6,
+  	MaxTokens: 32768,
+  	Messages: []anthropic.BetaMessageParam{
+  		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Write a 30,000-word guide to SQL indexes.")),
+  	},
+  	Resumption: anthropic.BetaResumptionParamUnion{
+  		OfEnabled: &anthropic.BetaResumptionEnabledParam{},
+  	},
+  	Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaResumption2026_10_08},
+  })
+
+  response := anthropic.BetaMessage{}
+  for stream.Next() {
+  	if err := response.Accumulate(stream.Current()); err != nil {
+  		log.Fatal(err)
+  	}
+  }
+  if err := stream.Err(); err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(response.StopDetails.RawJSON())
+  ```
+
+  ```java Java
+  import com.anthropic.helpers.BetaMessageAccumulator;
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaResumptionEnabled;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  void main() {
+      var client = AnthropicOkHttpClient.fromEnv();
+
+      var request = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_6)
+          .maxTokens(32768)
+          .addUserMessage("Write a 30,000-word guide to SQL indexes.")
+          .resumption(BetaResumptionEnabled.builder().build())
+          .addBeta(AnthropicBeta.RESUMPTION_2026_10_08)
+          .build();
+
+      var accumulator = BetaMessageAccumulator.create();
+      try (var stream = client.beta().messages().createStreaming(request)) {
+          stream.stream().forEach(accumulator::accumulate);
+      }
+
+      accumulator.message().stopDetails().ifPresent(IO::println);
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\AnthropicBeta;
+  use Anthropic\Beta\Messages\BetaResumptionEnabled;
+  use Anthropic\Lib\Streaming\MessageAccumulator;
+
+  $client = new Client();
+
+  $stream = $client->beta->messages->createStream(
+      maxTokens: 32768,
+      messages: [['role' => 'user', 'content' => 'Write a 30,000-word guide to SQL indexes.']],
+      model: Model::CLAUDE_OPUS_5_6,
+      resumption: BetaResumptionEnabled::with(),
+      betas: [AnthropicBeta::RESUMPTION_2026_10_08],
+  );
+
+  $accumulator = MessageAccumulator::forBetaMessages();
+  foreach ($stream as $event) {
+      $accumulator->accumulate($event);
+  }
+
+  echo json_encode($accumulator->message()->stopDetails), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  response = client.beta.messages.stream(
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }],
+    resumption: { type: :enabled },
+    betas: [Anthropic::AnthropicBeta::RESUMPTION_2026_10_08]
+  ).accumulated_message
+
+  puts response.stop_details
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::AnthropicBeta;
+  use anthropic::types::beta::messages::{
+      BetaMessageParam, BetaResumptionParam, MessageCreateParams,
+  };
+  use anthropic::types::messages::Model;
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Write a 30,000-word guide to SQL indexes.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(32_768)
+      .add_message(question)
+      .resumption(BetaResumptionParam::enabled())
+      .add_beta(AnthropicBeta::Resumption2026_10_08)
+      .build();
+
+  let call = client.beta().messages().create_stream(params);
+  let response = call.accumulate().await?.final_message().await?;
+  println!("{:?}", response.stop_details);
   ```
 </CodeGroup>
 
@@ -147,6 +505,410 @@ This example resumes the turn once. To resume again, add the new blocks to the s
       ],
       "resumption": {"type": "enabled", "token": "Er0BCkYIBxgC..."}
     }'
+  ```
+
+  ```bash CLI
+  # The CLI prints the stream events. The token is in the message_delta event.
+  ant beta:messages create --beta resumption-2026-10-08 --stream <<'YAML'
+  model: claude-opus-5-6
+  max_tokens: 32768
+  messages:
+    - role: user
+      content: Write a 30,000-word guide to SQL indexes.
+    - role: assistant
+      content:
+        - type: thinking
+          thinking: ""
+          signature: EqQBCgIYAhIM...
+  resumption:
+    type: enabled
+    token: Er0BCkYIBxgC...
+  YAML
+  ```
+
+  ```python Python
+  from anthropic.types.beta import BetaMessageParam
+
+  client = anthropic.Anthropic()
+
+  messages: list[BetaMessageParam] = [
+      {"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}
+  ]
+
+  with client.beta.messages.stream(
+      model="claude-opus-5-6",
+      max_tokens=32768,
+      messages=messages,
+      resumption={"type": "enabled"},
+      betas=["resumption-2026-10-08"],
+  ) as stream:
+      paused = stream.get_final_message()
+
+  resumption = None
+  if details := paused.stop_details:
+      match details.type:
+          case "max_tokens" | "server_timeout" | "pause_turn":
+              resumption = details.resumption
+
+  if resumption and resumption.type == "available":
+      # Add the complete blocks, if any
+      if paused.content:
+          messages.append({"role": "assistant", "content": paused.content})
+
+      # Send the same request with the token
+      with client.beta.messages.stream(
+          model="claude-opus-5-6",
+          max_tokens=32768,
+          messages=messages,
+          resumption={"type": "enabled", "token": resumption.token},
+          betas=["resumption-2026-10-08"],
+      ) as stream:
+          resumed = stream.get_final_message()
+      print(resumed.stop_details)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const request: Anthropic.Beta.MessageCreateParams = {
+    model: "claude-opus-5-6",
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }],
+    resumption: { type: "enabled" },
+    betas: ["resumption-2026-10-08"]
+  };
+
+  const paused = await client.beta.messages.stream(request).finalMessage();
+
+  let token: string | undefined;
+  switch (paused.stop_details?.type) {
+    case "max_tokens":
+    case "server_timeout":
+    case "pause_turn":
+      if (paused.stop_details.resumption?.type === "available") {
+        token = paused.stop_details.resumption.token;
+      }
+  }
+
+  if (token) {
+    // Add the complete blocks, if any
+    if (paused.content.length > 0) {
+      request.messages.push({ role: "assistant", content: paused.content });
+    }
+
+    // Send the same request with the token
+    const resumed = await client.beta.messages
+      .stream({ ...request, resumption: { type: "enabled", token } })
+      .finalMessage();
+    console.log(resumed.stop_details);
+  }
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+  using Model = Anthropic.Models.Messages.Model;
+
+  AnthropicClient client = new();
+
+  var request = new MessageCreateParams
+  {
+      Model = Model.ClaudeOpus5_6,
+      MaxTokens = 32768,
+      Messages =
+      [
+          new BetaUserMessageParam { Content = "Write a 30,000-word guide to SQL indexes." },
+      ],
+      Resumption = new BetaResumptionEnabled(),
+      Betas = [AnthropicBeta.Resumption2026_10_08],
+  };
+
+  var paused = await client.Beta.Messages.CreateStreaming(request).Aggregate();
+
+  var resumption = paused.StopDetails?.Value switch
+  {
+      BetaMaxTokensStopDetails details => details.Resumption,
+      BetaServerTimeoutStopDetails details => details.Resumption,
+      BetaPauseStopDetails details => details.Resumption,
+      _ => null,
+  };
+
+  if (resumption?.Value is BetaResumptionAvailable available)
+  {
+      // Add the complete blocks, if any
+      List<BetaMessageParam> messages = [.. request.Messages];
+      if (paused.Content.Count > 0)
+      {
+          messages.Add(
+              new BetaAssistantMessageParam
+              {
+                  Content = paused.Content
+                      .Select(block => new BetaContentBlockParam(block.Json))
+                      .ToList(),
+              }
+          );
+      }
+
+      // Send the same request with the token
+      var stream = client.Beta.Messages.CreateStreaming(
+          request with
+          {
+              Messages = messages,
+              Resumption = new BetaResumptionEnabled { Token = available.Token },
+          }
+      );
+      var resumed = await stream.Aggregate();
+      Console.WriteLine(resumed.StopDetails);
+  }
+  ```
+
+  ```go Go
+  func streamMessage(ctx context.Context, client anthropic.Client, request anthropic.BetaMessageNewParams) anthropic.BetaMessage {
+  	stream := client.Beta.Messages.NewStreaming(ctx, request)
+  	message := anthropic.BetaMessage{}
+  	for stream.Next() {
+  		if err := message.Accumulate(stream.Current()); err != nil {
+  			log.Fatal(err)
+  		}
+  	}
+  	if err := stream.Err(); err != nil {
+  		log.Fatal(err)
+  	}
+  	return message
+  }
+
+  func main() {
+  	client := anthropic.NewClient()
+  	ctx := context.Background()
+
+  	request := anthropic.BetaMessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 32768,
+  		Messages: []anthropic.BetaMessageParam{
+  			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Write a 30,000-word guide to SQL indexes.")),
+  		},
+  		Resumption: anthropic.BetaResumptionParamUnion{
+  			OfEnabled: &anthropic.BetaResumptionEnabledParam{},
+  		},
+  		Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaResumption2026_10_08},
+  	}
+
+  	paused := streamMessage(ctx, client, request)
+
+  	var resumption anthropic.BetaStopDetailsResumptionUnion
+  	switch details := paused.StopDetails.AsAny().(type) {
+  	case anthropic.BetaMaxTokensStopDetails:
+  		resumption = details.Resumption
+  	case anthropic.BetaServerTimeoutStopDetails:
+  		resumption = details.Resumption
+  	case anthropic.BetaPauseStopDetails:
+  		resumption = details.Resumption
+  	}
+
+  	if available, ok := resumption.AsAny().(anthropic.BetaResumptionAvailable); ok {
+  		// Add the complete blocks, if any
+  		if len(paused.Content) > 0 {
+  			request.Messages = append(request.Messages, paused.ToParam())
+  		}
+
+  		// Send the same request with the token
+  		request.Resumption.OfEnabled.Token = anthropic.String(available.Token)
+  		resumed := streamMessage(ctx, client, request)
+  		fmt.Println(resumed.StopDetails.RawJSON())
+  	}
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.client.AnthropicClient;
+  import com.anthropic.helpers.BetaMessageAccumulator;
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaMessage;
+  import com.anthropic.models.beta.messages.BetaResumptionEnabled;
+  import com.anthropic.models.beta.messages.BetaStopDetailsResumption;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  BetaMessage streamMessage(AnthropicClient client, MessageCreateParams request) {
+      var accumulator = BetaMessageAccumulator.create();
+      try (var stream = client.beta().messages().createStreaming(request)) {
+          stream.stream().forEach(accumulator::accumulate);
+      }
+      return accumulator.message();
+  }
+
+  void main() {
+      var client = AnthropicOkHttpClient.fromEnv();
+
+      var request = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_6)
+          .maxTokens(32768)
+          .addUserMessage("Write a 30,000-word guide to SQL indexes.")
+          .resumption(BetaResumptionEnabled.builder().build())
+          .addBeta(AnthropicBeta.RESUMPTION_2026_10_08)
+          .build();
+
+      var paused = streamMessage(client, request);
+
+      paused.stopDetails()
+          .map(details -> switch (details.type().value()) {
+              case MAX_TOKENS -> details.asMaxTokens().resumption();
+              case SERVER_TIMEOUT -> details.asServerTimeout().resumption();
+              case PAUSE_TURN -> details.asPauseTurn().resumption();
+              default -> null;
+          })
+          .flatMap(BetaStopDetailsResumption::available)
+          .ifPresent(available -> {
+              // Add the complete blocks, if any
+              var resumingRequest = request.toBuilder();
+              if (!paused.content().isEmpty()) {
+                  resumingRequest.addMessage(paused);
+              }
+
+              // Send the same request with the token
+              resumingRequest.resumption(BetaResumptionEnabled.builder()
+                  .token(available.token())
+                  .build());
+              var resumed = streamMessage(client, resumingRequest.build());
+              resumed.stopDetails().ifPresent(IO::println);
+          });
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\AnthropicBeta;
+  use Anthropic\Beta\Messages\BetaMaxTokensStopDetails;
+  use Anthropic\Beta\Messages\BetaMessage;
+  use Anthropic\Beta\Messages\BetaPauseStopDetails;
+  use Anthropic\Beta\Messages\BetaResumptionAvailable;
+  use Anthropic\Beta\Messages\BetaResumptionEnabled;
+  use Anthropic\Beta\Messages\BetaServerTimeoutStopDetails;
+  use Anthropic\Lib\Streaming\MessageAccumulator;
+
+  function finalMessage(iterable $stream): BetaMessage
+  {
+      $accumulator = MessageAccumulator::forBetaMessages();
+      foreach ($stream as $event) {
+          $accumulator->accumulate($event);
+      }
+
+      return $accumulator->message();
+  }
+
+  $client = new Client();
+
+  $messages = [['role' => 'user', 'content' => 'Write a 30,000-word guide to SQL indexes.']];
+
+  $paused = finalMessage($client->beta->messages->createStream(
+      maxTokens: 32768,
+      messages: $messages,
+      model: Model::CLAUDE_OPUS_5_6,
+      resumption: BetaResumptionEnabled::with(),
+      betas: [AnthropicBeta::RESUMPTION_2026_10_08],
+  ));
+
+  $details = $paused->stopDetails;
+  $resumption = match (true) {
+      $details instanceof BetaMaxTokensStopDetails,
+      $details instanceof BetaServerTimeoutStopDetails,
+      $details instanceof BetaPauseStopDetails => $details->resumption ?? null,
+      default => null,
+  };
+
+  if ($resumption instanceof BetaResumptionAvailable) {
+      // Add the complete blocks, if any
+      if ($paused->content !== []) {
+          $messages[] = ['role' => 'assistant', 'content' => $paused->content];
+      }
+
+      // Send the same request with the token
+      $resumed = finalMessage($client->beta->messages->createStream(
+          maxTokens: 32768,
+          messages: $messages,
+          model: Model::CLAUDE_OPUS_5_6,
+          resumption: BetaResumptionEnabled::with(token: $resumption->token),
+          betas: [AnthropicBeta::RESUMPTION_2026_10_08],
+      ));
+      echo json_encode($resumed->stopDetails), PHP_EOL;
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  request = {
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 32768,
+    messages: [{ role: "user", content: "Write a 30,000-word guide to SQL indexes." }],
+    resumption: { type: :enabled },
+    betas: [Anthropic::AnthropicBeta::RESUMPTION_2026_10_08]
+  }
+
+  paused = client.beta.messages.stream(**request).accumulated_message
+
+  resumption =
+    case (details = paused.stop_details)
+    when Anthropic::Beta::BetaMaxTokensStopDetails,
+         Anthropic::Beta::BetaServerTimeoutStopDetails,
+         Anthropic::Beta::BetaPauseStopDetails
+      details.resumption
+    end
+
+  if resumption.is_a?(Anthropic::Beta::BetaResumptionAvailable)
+    # Add the complete blocks, if any
+    unless paused.content.empty?
+      request[:messages] << { role: "assistant", content: paused.content }
+    end
+
+    # Send the same request with the token
+    resumed = client.beta.messages.stream(
+      **request,
+      resumption: { type: :enabled, token: resumption.token }
+    ).accumulated_message
+    puts resumed.stop_details
+  end
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::AnthropicBeta;
+  use anthropic::types::beta::messages::{
+      BetaMessageParam, BetaResumptionEnabled, BetaResumptionParam, BetaStopDetails,
+      BetaStopDetailsResumption, MessageCreateParams,
+  };
+  use anthropic::types::messages::Model;
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Write a 30,000-word guide to SQL indexes.");
+  let mut params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(32_768)
+      .add_message(question)
+      .resumption(BetaResumptionParam::enabled())
+      .add_beta(AnthropicBeta::Resumption2026_10_08)
+      .build();
+
+  let call = client.beta().messages().create_stream(&params);
+  let paused = call.accumulate().await?.final_message().await?;
+
+  let resumption = match &paused.stop_details {
+      Some(BetaStopDetails::MaxTokens(details)) => Some(&details.resumption),
+      Some(BetaStopDetails::ServerTimeout(details)) => Some(&details.resumption),
+      Some(BetaStopDetails::PauseTurn(details)) => Some(&details.resumption),
+      _ => None,
+  };
+
+  if let Some(BetaStopDetailsResumption::Available(available)) = resumption {
+      // Add the complete blocks, if any
+      if !paused.content.is_empty() {
+          params = params.add_message(paused.clone());
+      }
+
+      // Send the same request with the token
+      let params = params.resumption(BetaResumptionEnabled::new().token(&available.token));
+      let call = client.beta().messages().create_stream(params);
+      let resumed = call.accumulate().await?.final_message().await?;
+      println!("{:?}", resumed.stop_details);
+  }
   ```
 </CodeGroup>
 

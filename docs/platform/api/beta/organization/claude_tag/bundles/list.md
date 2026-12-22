@@ -169,11 +169,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `description: string or null`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: string`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: string or null`
 

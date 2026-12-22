@@ -49,7 +49,7 @@ Resumable Messages are in beta. This is a beta feature, provided under your agre
 
 ## Controlling spend
 
-If you resume every pause, add up `usage` and stop at your own limit for the turn. `max_tokens`, `server_timeout_minutes`, and a server tool’s `max_uses` limit only one request.
+If you resume every pause, add up `usage` and stop at your own limit for the turn. `max_tokens`, `server_timeout_minutes`, and a server tool’s `max_uses` limit only one request. If the SDK [resumes automatically](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-automatically), set its limit on resuming requests.
 
 ## More on Resumable Messages
 
