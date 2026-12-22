@@ -1112,7 +1112,7 @@ models:
 
 Each key under `upstream_model` must match the `name` of a configured upstream, which defaults to the provider name. A key that matches no upstream fails boot, so omit the lines for providers you don't use.
 
-To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to `models`. That's the ID the [`fable` alias](https://code.claude.com/docs/en/model-config#fable-alias-resolution) resolves to for developers signed in to the gateway. Without it, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
+To let developers use the `fable` alias with `auto_include_builtin_models: false`, add a `claude-fable-5` entry to the model list. That's the ID that the [alias](https://code.claude.com/docs/en/model-config.md#fable-alias-resolution) resolves to for developers signed in to the gateway. If the list has no Fable 5 entry, their messages fail with an error that starts with `API Error: 400 model claude-fable-5 is not in the operator's model allowlist`.
 
 #### Offer Opus 5.6 or Sonnet 5.6
 

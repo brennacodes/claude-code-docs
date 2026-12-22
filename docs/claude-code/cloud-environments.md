@@ -105,7 +105,7 @@ LOG_LEVEL=debug
 DATABASE_URL=postgres://localhost:5432/myapp
 ```
 
-A session reads the environment's values into ordinary environment variables that commands Claude runs can read, with exceptions:
+A session reads the environment's values into ordinary environment variables that commands Claude runs can read, with exceptions such as these:
 
 * **`OTEL_*` variables**: Claude Code keeps these for its own [telemetry export](https://code.claude.com/docs/en/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag)
 * **Model provider credentials**: an Anthropic-hosted environment keeps variables such as `ANTHROPIC_API_KEY` from commands

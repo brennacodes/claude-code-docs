@@ -263,7 +263,7 @@ The following table lists error messages and the section or step for each.
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
 | `The model ... is not available on your <provider> deployment` | Follow the fix in the message. |
 | `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](https://code.claude.com/docs/en/model-config.md#when-a-model-is-not-available-to-your-account) |
-| `The requested model is not available from any serving location permitted for this request` | [Pin model versions on Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md#4-pin-model-versions) |
+| `The requested model is not available from any serving location permitted for this request` | [Microsoft Foundry troubleshooting](https://code.claude.com/docs/en/microsoft-foundry.md#troubleshooting) |
 | `<model> would run outside your AWS region` | [When a default model would run outside your region](https://code.claude.com/docs/en/amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |

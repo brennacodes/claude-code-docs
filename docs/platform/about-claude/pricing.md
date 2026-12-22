@@ -465,7 +465,7 @@ Runtime is measured to the millisecond and accrues only while the session’s st
 
 ### Worked example
 
-A 1-hour coding session using Claude Opus 5.6 that consumes 50,000 input tokens and 15,000 output tokens:
+In this example, a 1-hour coding session using Claude Opus 5.6 consumes 50,000 input tokens and 15,000 output tokens:
 
 | Line item | Calculation | Cost |
 | ----- | ----- | ----- |

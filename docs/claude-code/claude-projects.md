@@ -342,6 +342,28 @@ While the thread runs, a laptop icon in its header shows whether your computer i
 * **To get the thread going again**: see [Lost contact with your folder](#lost-contact-with-your-folder)
 * **To keep the computer from sleeping on its own**: in the desktop app, set the **Keep computer awake for Claude Code** dropdown to **While Remote Control is on** in **Settings > Code** or **Settings > Claude Code**
 
+### Message another project
+
+Claude in one project can message Claude in another of your projects, to pass on a decision, ask a question, or hand over work. Messages between projects are available on Pro, Max, and Ultra plans.
+
+In the project conversation, say what to send and name the project it goes to. For example:
+
+* "Tell my Payments API project that the v2 endpoint is live"
+* "Ask my Docs site project which pages still mention the old endpoint"
+* "Send this stack trace to my Mobile app project and ask for a fix"
+
+The first time you message a project, Claude shows you the message and asks before sending it:
+
+* **Allow once**: sends this message
+* **Always allow**: sends this message and lets the two projects message each other from then on.
+* **Deny**: doesn't send the message
+
+If Claude in the other project replies, the reply appears in the conversation you sent the message from.
+
+#### Stop messages between projects
+
+At claude.ai/code or in the desktop app, open **Project settings > General** and turn off **Let this project and other projects message each other**. This also clears the project's **Always allow** choices.
+
 ## Give a project standing context
 
 Project memory, project instructions, and the project's repositories, files, and environment carry context across threads. You set each one once.
@@ -458,6 +480,7 @@ Settings save as you change them; a text field you're editing, such as the goal 
 | Usage | Usage | [Token use](#usage-and-cost) by thread |
 | Memory | Memory | The project's [memory files](#give-a-project-standing-context) |
 | Continue threads automatically when usage limits reset | General | Whether a thread or the project conversation that [stops at a usage limit](#usage-limit-reached) continues on its own when the limit resets. On by default. |
+| Let this project and other projects message each other | General | Whether this project can [message your other projects](#message-another-project) and receive messages from them. On by default. |
 | Restart Claude | Advanced | Restarts the project conversation when [Claude stops responding there](#claude-hasnt-responded) |
 | Pause | Advanced | Pauses the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
 
