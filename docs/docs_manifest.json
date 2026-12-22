@@ -421,8 +421,8 @@
       "source_name": "Claude Code Changelog",
       "original_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "original_raw_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "hash": "aaeaeda51d6cd722ab4c989609517f78141d163fb2e627cc86d90c7774620472",
-      "last_updated": "2026-12-21T21:17:11.792435",
+      "hash": "f80362934a26a8870fcb28497b9d468d3fbb69a6024a267988c7075e2382f12b",
+      "last_updated": "2026-12-22T06:19:23.622480",
       "type": "changelog"
     },
     "claude-code/channels.md": {
@@ -12511,15 +12511,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-22T03:19:08.953500",
-    "fetch_duration_seconds": 1000.934836,
+    "last_fetch_completed": "2026-12-22T06:19:23.623057",
+    "fetch_duration_seconds": 993.247583,
     "total_files": 1560,
     "total_successful": 1561,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-22T03:19:08.953514",
+  "last_updated": "2026-12-22T06:19:23.623093",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
