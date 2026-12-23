@@ -1318,8 +1318,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/plugins/mods/interface",
       "original_md_url": "https://code.claude.com/docs/en/plugins/mods/interface.md",
-      "hash": "c195b1ac3ea965b7cb51d8392557abd2a683b5c20ea737a04c8d4641be1d7c80",
-      "last_updated": "2026-12-18T21:02:34.075041"
+      "hash": "33c91b4cd71914f969c2be3b40880ccded707deb2766edc7996eb85e6ebe1f79",
+      "last_updated": "2026-12-23T15:02:44.369101"
     },
     "claude-code/plugins__mods__overview.md": {
       "source": "claude-code",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-23T12:17:27.544725",
-    "fetch_duration_seconds": 899.643147,
+    "last_fetch_completed": "2026-12-23T15:17:29.113077",
+    "fetch_duration_seconds": 978.280008,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-23T12:17:27.544752",
+  "last_updated": "2026-12-23T15:17:29.113110",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
