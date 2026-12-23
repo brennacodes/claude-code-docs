@@ -60,7 +60,7 @@ For the full steps, see [When a server tool is still waiting](https://platform.c
 
 ## The response stops with `schema_enforcement_failed`
 
-Only [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models) return this stop reason. It means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+This stop reason means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Error: thinking blocks cannot be modified
 

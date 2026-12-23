@@ -1661,7 +1661,7 @@ For Claude 4.6 and later models, the same capture-and-resume strategy applies, b
 1. **Use SDK features:** Rely on the SDK’s built-in message accumulation and error handling capabilities.
 2. **Handle content types:** Be aware that messages can contain multiple content blocks (`text`, `tool_use`, `thinking`). Tool use and thinking blocks cannot be partially recovered. You can resume streaming from the most recent text block.
 
-If a stream with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) or strict tools is interrupted on a model later than Claude 5.5, don’t continue from the partial output. Discard it and send the request again.
+A stream with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or strict tools is the exception. If it’s interrupted, don’t continue from the partial output. Discard it and send the request again.
 
 ### If the request enables Resumable Messages
 

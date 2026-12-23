@@ -421,8 +421,8 @@
       "source_name": "Claude Code Changelog",
       "original_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
       "original_raw_url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "hash": "753a29d7af882c10332585b25b171e31ef0b190616159e974551a0552b3bc3c6",
-      "last_updated": "2026-12-22T21:16:17.249187",
+      "hash": "d606cd488672e8b666fa4959cc27db18887010fe2155e2542f1100df89d03342",
+      "last_updated": "2026-12-23T03:18:19.337863",
       "type": "changelog"
     },
     "claude-code/channels.md": {
@@ -2550,8 +2550,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "original_md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md",
-      "hash": "29cf01f352823b39db4e6e006cb44c46d5ab33307173f7753228fb12917daee4",
-      "last_updated": "2026-12-21T21:04:18.440577"
+      "hash": "5d9d10442b7a613d1288281b679a1114b626283a1ad351dea6eaff7a434a0319",
+      "last_updated": "2026-12-23T03:05:12.314872"
     },
     "platform/agents-and-tools/tool-use/text-editor-tool.md": {
       "source": "platform",
@@ -2582,8 +2582,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
       "original_md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
-      "hash": "5ded785d61af1ac5c1c593299e1fdf40f75920bc55aa7e543a9aa0b18d1cea6d",
-      "last_updated": "2026-12-21T21:04:20.915896"
+      "hash": "7e6dce58f2dea2bbb6e49f8fa0bf3d79937af5530a8ba0a191e9b60e967d2269",
+      "last_updated": "2026-12-23T03:05:14.941107"
     },
     "platform/agents-and-tools/tool-use/tool-search-tool.md": {
       "source": "platform",
@@ -2606,8 +2606,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use",
       "original_md_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
-      "hash": "374c6934d2b6dae18e247a935931667a267e4e0aa08382ebc73f21f863beae79",
-      "last_updated": "2026-12-21T21:04:22.713370"
+      "hash": "d90e6f7040076755e5722dd3d6c5b30c14f8fd4d639ecfcd2b17be0622389487",
+      "last_updated": "2026-12-23T03:05:16.749293"
     },
     "platform/agents-and-tools/tool-use/web-fetch-tool.md": {
       "source": "platform",
@@ -7238,8 +7238,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/errors",
       "original_md_url": "https://platform.claude.com/docs/en/api/errors.md",
-      "hash": "2aea3d79c9312178c6af6abe15f86c4049b05f24a0db57b5582250abdffd1e61",
-      "last_updated": "2026-12-22T21:09:52.406828"
+      "hash": "9ed7fd4a474dddc2e4253916abd0fd45483c003e21c9ed6332aa1c6688737828",
+      "last_updated": "2026-12-23T03:11:12.566318"
     },
     "platform/api/files.md": {
       "source": "platform",
@@ -8838,8 +8838,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing.md",
-      "hash": "264b7bff4bc90b9fea04b048f6927ebf698cef2aef08cf857a411706686c9049",
-      "last_updated": "2026-12-22T18:13:50.711254"
+      "hash": "07219aebd17bc1e2423a42e5ff9b037d614642f55c2fec72eac1ab30517ea9f3",
+      "last_updated": "2026-12-23T03:13:17.071636"
     },
     "platform/build-with-claude/cache-diagnostics.md": {
       "source": "platform",
@@ -8958,8 +8958,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md",
-      "hash": "4a6cbd4d3563ac23061b2a9a2d5e0cd67b0e3be5129d87c87ff099c1587a5272",
-      "last_updated": "2026-12-21T21:12:31.341321"
+      "hash": "7539f825a9f884a0c0835348b92e20dc5938fa04a32635746cc9951ed55214f6",
+      "last_updated": "2026-12-23T03:13:26.853354"
     },
     "platform/build-with-claude/context-editing.md": {
       "source": "platform",
@@ -9086,16 +9086,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
-      "hash": "680a57da149629636fd2d4c2387cc087147f7bd37d23c55c90b4571794e7b894",
-      "last_updated": "2026-12-22T18:14:11.461566"
+      "hash": "58cfbe45ac8f6213ce8cdb6f4da054dae506970e9fb8f5db2860dc86ce21cb2f",
+      "last_updated": "2026-12-23T03:13:36.985970"
     },
     "platform/build-with-claude/message-threads.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/message-threads",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/message-threads.md",
-      "hash": "72ffde92fb59faf59edbfb317a38a0d58a54eda23c4341d1eb9db4810f2f3f3f",
-      "last_updated": "2026-12-22T21:12:02.364679"
+      "hash": "c81ee4b52ffb3dc8614e538ded5af097d4b0456cf0fce7b8e6a3430c624c11cb",
+      "last_updated": "2026-12-23T03:13:37.686789"
     },
     "platform/build-with-claude/mid-conversation-effort-example.md": {
       "source": "platform",
@@ -9470,8 +9470,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/resumption-responses",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/resumption-responses.md",
-      "hash": "42dfdde2dd4ab81ca9f91e8497b49b470c7cbb91a108fdb9df0089a9599b4ae7",
-      "last_updated": "2026-12-22T21:12:28.977760"
+      "hash": "7bd34d2415f9d327bed933c09b19812c0bb1d2e511d4965f8484859db2b8c137",
+      "last_updated": "2026-12-23T03:14:07.567514"
     },
     "platform/build-with-claude/resumption-special-cases.md": {
       "source": "platform",
@@ -9510,16 +9510,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
-      "hash": "6b7054ae53aa17a0452feb799f3447e4552650087d6cbcc1448f3c88b3d48c79",
-      "last_updated": "2026-12-22T18:14:47.337835"
+      "hash": "c45ecd10f760fe2daa9dda36608e66cdb2f565ec1000fe60023e4e85516c9fa2",
+      "last_updated": "2026-12-23T03:14:11.136590"
     },
     "platform/build-with-claude/structured-outputs.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
-      "hash": "b606ac4249e6cc748d0ef75efcbd3d372c11846c5618aa3d618fe4c6051b8930",
-      "last_updated": "2026-12-21T21:13:12.153166"
+      "hash": "7c5f62c6e6a6de68f4971bc16f3619e2a99bab911f4786dac7d6e8abe85ca26a",
+      "last_updated": "2026-12-23T03:14:11.738144"
     },
     "platform/build-with-claude/structured-outputs/classify-content.md": {
       "source": "platform",
@@ -9558,16 +9558,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models.md",
-      "hash": "2ba9fe3ad18f4023bf97b925078048f9784e9b95a60de0e07208a6c55d9d2491",
-      "last_updated": "2026-12-21T21:13:15.249991"
+      "hash": "84b996b17741b2a960e45bddee3fccd2c5aafa0aae5b3ff4a88a85b02dd4d1ad",
+      "last_updated": "2026-12-23T03:14:14.849427"
     },
     "platform/build-with-claude/structured-outputs/output-that-never-matches.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches.md",
-      "hash": "72756e490d02c4a023389802fa93ae688d08ce94654a2b64509362e36defa292",
-      "last_updated": "2026-12-21T21:13:15.902988"
+      "hash": "dce0d6c6409a01039df4faa037d4a59b90f1cfa12293189f25067a0b23eba112",
+      "last_updated": "2026-12-23T03:14:15.456939"
     },
     "platform/build-with-claude/structured-outputs/raw-json-schema.md": {
       "source": "platform",
@@ -9598,8 +9598,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
       "original_md_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md",
-      "hash": "712df17eae28a6127c444ad844b2a6b0177ecd96f9de246ecec3f5a9df6f3614",
-      "last_updated": "2026-12-21T21:13:18.417916"
+      "hash": "c3fc7766d08752181178d49243189ba77584dcd088b4fed81c2ccbe0440c6b39",
+      "last_updated": "2026-12-23T03:14:17.900581"
     },
     "platform/build-with-claude/task-budgets.md": {
       "source": "platform",
@@ -9878,8 +9878,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk",
       "original_md_url": "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk.md",
-      "hash": "1fdad4845a4d4e6d55f18dbe134f3179a62a5550c2b05059dfe0c5aa1f0588fe",
-      "last_updated": "2026-12-21T21:13:40.814764"
+      "hash": "0c2f048e4a1df1f83a2b6af24914521dff5c3f5f27fd4638590c8114a333c436",
+      "last_updated": "2026-12-23T03:14:39.994190"
     },
     "platform/cli-sdks-libraries/middleware.md": {
       "source": "platform",
@@ -11830,8 +11830,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity.md",
-      "hash": "69860aad4345fd3f8ac27adb4dcab3cf05d1fa9246da54516b21172895cde90a",
-      "last_updated": "2026-12-22T21:15:16.880048"
+      "hash": "c49d3be023d4e6bd260fde433f455daff685df4893fd15eb011f214310a37aa1",
+      "last_updated": "2026-12-23T03:17:13.193865"
     },
     "platform/managed-agents/self-hosted/call-the-api.md": {
       "source": "platform",
@@ -11934,8 +11934,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes.md",
-      "hash": "60a29fd8ca19b0dccb933754d13f236d8f8606af6f1c77458ac699d95653823b",
-      "last_updated": "2026-12-22T21:15:24.341221"
+      "hash": "808255ffcd288942e4153c3c05a39e108d24759396612a0a9d907f68c5643f80",
+      "last_updated": "2026-12-23T03:17:21.391516"
     },
     "platform/managed-agents/self-hosted/kubernetes/runc.md": {
       "source": "platform",
@@ -11974,8 +11974,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup.md",
-      "hash": "be891df8bc96f722ddf501f137bac95f1227eadab292b87510fc40b01749ee1f",
-      "last_updated": "2026-12-17T00:17:47.213560"
+      "hash": "255341dce24b2c364be178d43e41800a02539a52d937b2527d1ffb8fb960e7ab",
+      "last_updated": "2026-12-23T03:17:24.398600"
     },
     "platform/managed-agents/self-hosted/risk-detection.md": {
       "source": "platform",
@@ -12070,8 +12070,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade",
       "original_md_url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade.md",
-      "hash": "bd3565ca21bd0823e882a247c574766c73178e129ac6e16c5590f21e710af9d9",
-      "last_updated": "2026-12-22T00:20:47.837405"
+      "hash": "8a2010e4526507bb2a6cc5b2fa32a966eacd15d1e346070b2509b4a7031eba7d",
+      "last_updated": "2026-12-23T03:17:31.736191"
     },
     "platform/managed-agents/self-hosted/upgrade/special-cases.md": {
       "source": "platform",
@@ -12326,8 +12326,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
       "original_md_url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide.md",
-      "hash": "da4cf834d838418ef7507f183881eb0629ecb7d1299a451fb4141fbfef3a6c12",
-      "last_updated": "2026-12-22T00:21:10.540831"
+      "hash": "9bd4581d74975f3ebade7bc482cb1dfeaa7bd37dd2f7603c40842a90fda957f2",
+      "last_updated": "2026-12-23T03:17:51.981657"
     },
     "platform/models/opus-5-6/overview.md": {
       "source": "platform",
@@ -12342,8 +12342,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
       "original_md_url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6.md",
-      "hash": "d02544aeb7b900ef1166fd5538bd64d571e2e0bb67257df12fbcd45075bf0712",
-      "last_updated": "2026-12-22T00:21:11.814124"
+      "hash": "1d3d9e4d8442cce95ef248d1424cd6a6da0c9a9f50f040fa10e5729b2c504715",
+      "last_updated": "2026-12-23T03:17:53.182146"
     },
     "platform/models/opus-5/overview.md": {
       "source": "platform",
@@ -12382,8 +12382,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
       "original_md_url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide.md",
-      "hash": "657b57562ae4c4e89265398f79f2baffb69627fd2c95904559ab523b3e43020e",
-      "last_updated": "2026-12-22T00:21:16.622737"
+      "hash": "0e0d3d640febc947a6007046afab9ad0591eec41535f2e0f18a33a1ba53b6c95",
+      "last_updated": "2026-12-23T03:17:56.351454"
     },
     "platform/models/sonnet-5-6/overview.md": {
       "source": "platform",
@@ -12398,8 +12398,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6",
       "original_md_url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6.md",
-      "hash": "0211fa4c49364ff2e1e17ad79152d12a74ba51c18ad8b48529124f2e4cf2908a",
-      "last_updated": "2026-12-21T21:16:50.998271"
+      "hash": "57f3db775ab070f05e821a0526146a911b20e50652927b891829dfa06fb5a881",
+      "last_updated": "2026-12-23T03:17:57.577679"
     },
     "platform/models/sonnet-5/overview.md": {
       "source": "platform",
@@ -12414,8 +12414,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/release-notes/overview",
       "original_md_url": "https://platform.claude.com/docs/en/release-notes/overview.md",
-      "hash": "b57e11bb1f6d20749287aa44e633ab3f458be2e2605a5efbde0c509cf2048a2c",
-      "last_updated": "2026-12-22T21:15:58.739885"
+      "hash": "2bd5fa76f7c436183f952f222cc69c46008eaa9b7ce888dbc391d8b86ef36eea",
+      "last_updated": "2026-12-23T03:17:58.984781"
     },
     "platform/release-notes/system-prompts/claude-fable-5.md": {
       "source": "platform",
@@ -12703,15 +12703,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-23T00:19:57.631651",
-    "fetch_duration_seconds": 921.444356,
+    "last_fetch_completed": "2026-12-23T03:18:19.338469",
+    "fetch_duration_seconds": 970.145123,
     "total_files": 1584,
     "total_successful": 1585,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-23T00:19:57.631675",
+  "last_updated": "2026-12-23T03:18:19.338488",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",

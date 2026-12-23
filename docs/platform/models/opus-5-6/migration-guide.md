@@ -1412,9 +1412,9 @@ A request that ends with a prefilled assistant turn returns a 400 error. Use [st
 
 <Where from-model="opus-5-5 opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5-5 sonnet-5" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5.5 or Claude Sonnet 5">
 
-### Structured outputs can stop without matching your schema
+### Structured outputs have a new stop reason
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Opus 5.6 can [fail to match your schema](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#schema-checks). The response then ends with its output missing or unfinished.
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Opus 5.6 can return a [new stop reason](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#schema-checks), `schema_enforcement_failed`, when the output doesn’t match your schema. The output is then missing or unfinished.
 
 Move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions), and update the code that reads responses:
 
@@ -1426,7 +1426,7 @@ Move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli
 
 Then, update your requests:
 
-* **Allow for missing values:** If the schema requires a value that your source text lacks, the model can make one up or fail to match the schema. A retry rarely helps, so make the field optional or allow `null`. If your prompt asks for `null`, the schema must allow it.
+* **Allow for missing values:** If the schema requires a value that your source text lacks, the model can make one up or fail to match the schema. A retry might not help, so make the field optional or allow `null`. If your prompt asks for `null`, the schema must allow it.
 * **Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** A response can use more output tokens than it returns. Allow about twice the output that you expect, including thinking.
 * **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
 

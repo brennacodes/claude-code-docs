@@ -38,7 +38,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Structured outputs guarantee schema compliance in most cases. Parse JSON output only when `stop_reason` is `end_turn`, and a strict tool’s input only when it’s `tool_use`. With any other stop reason, the output might not match your schema.
+Parse JSON output only when `stop_reason` is `end_turn`, and a strict tool’s input only when it’s `tool_use`. With any other stop reason, the output might not match your schema.
 
 ## The JSON is cut off
 
@@ -50,7 +50,7 @@ On models later than Claude 5.5, the response can stop before it reaches the lim
 
 ## The stop reason is `schema_enforcement_failed`
 
-Discard the response, and don’t run its tool calls. Only models later than Claude 5.5 return this stop reason. For the full steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+Discard the response, and don’t run its tool calls. For the full steps, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## A request returns a 429 or 529 error before Claude runs
 
