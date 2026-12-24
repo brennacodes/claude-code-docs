@@ -1470,8 +1470,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/remote-control",
       "original_md_url": "https://code.claude.com/docs/en/remote-control.md",
-      "hash": "644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3",
-      "last_updated": "2026-12-23T18:03:51.366198"
+      "hash": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
+      "last_updated": "2026-12-24T21:03:03.084311"
     },
     "claude-code/routines.md": {
       "source": "claude-code",
@@ -6702,8 +6702,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance.md",
-      "hash": "da3e41e27a33e90d206afa36367ef9123a97b69c9e36abe84dacd82f5c922caf",
-      "last_updated": "2026-12-23T21:09:52.547525"
+      "hash": "38be76e0eddbdea5d91312d4976edaae41ad91963a8ff0ee0fda854f972f44b5",
+      "last_updated": "2026-12-24T21:10:06.616281"
     },
     "platform/api/compliance/activities.md": {
       "source": "platform",
@@ -6726,8 +6726,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/apps",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/apps.md",
-      "hash": "21bd80993922d1c76c639c0a1a548143635ec351836d5855b71972847d8ad4b1",
-      "last_updated": "2026-12-19T00:12:49.118810"
+      "hash": "a6a8a5e2a10292b302850098dcad25b05891e9621c5ca160d39209f71a8ba5f2",
+      "last_updated": "2026-12-24T21:10:09.843666"
     },
     "platform/api/compliance/apps/artifacts.md": {
       "source": "platform",
@@ -6854,16 +6854,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/apps/code",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code.md",
-      "hash": "dc90d8bb38e29ef80e38d6ae84020d1bb2860a66e6cba32e9785af45daff9b2c",
-      "last_updated": "2026-12-14T18:10:15.349273"
+      "hash": "bbbcb1933c14ac33024584936d8c6ea178cfed6b5e33a2f70e28644f96a2128a",
+      "last_updated": "2026-12-24T21:10:20.189330"
     },
     "platform/api/compliance/apps/code/artifacts.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts.md",
-      "hash": "1c1e6475f244d238f837d7bf2539dd0dd0e19f11422fa81b8bd335d2f92562a7",
-      "last_updated": "2026-12-14T18:10:15.965582"
+      "hash": "c187fbd7521826c33a69b2334741356c73425ec39780e96ebfcd10ec04ec9749",
+      "last_updated": "2026-12-24T21:10:20.865122"
     },
     "platform/api/compliance/apps/code/artifacts/delete.md": {
       "source": "platform",
@@ -6886,8 +6886,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list.md",
-      "hash": "27d5c76a2e65dbfa67da57bf4c28085bce00625f89560e3625537c96bcb51cd3",
-      "last_updated": "2026-12-09T06:10:48.732851"
+      "hash": "2976f2dc229f3aee72229d940de67b80885ab473eeab15f79aaa0b8a4a2efe4d",
+      "last_updated": "2026-12-24T21:10:22.805447"
     },
     "platform/api/compliance/apps/code/artifacts/retrieve_version.md": {
       "source": "platform",
@@ -7118,8 +7118,8 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/organizations",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/organizations.md",
-      "hash": "47f902d101714cdf8b59b75f836019fa4e8b15a71beff9efb0113d5e4e8c5f6c",
-      "last_updated": "2026-12-23T21:10:26.151418"
+      "hash": "6fc19a2d4853bc682de2c6bafab0dfb3b1116bcdc9787b2ed2ce79ad75b52053",
+      "last_updated": "2026-12-24T21:10:41.794507"
     },
     "platform/api/compliance/organizations/list.md": {
       "source": "platform",
@@ -7190,16 +7190,16 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings.md",
-      "hash": "26be091df91fb348f429bf23d3aeda4cf5fe528182d3fea58e63154759a3f772",
-      "last_updated": "2026-12-20T03:11:42.161606"
+      "hash": "16f188930563d5a3cbdfea3eb494d4c3e91a6457b82c02b169ab606048e2be4f",
+      "last_updated": "2026-12-24T21:10:47.639486"
     },
     "platform/api/compliance/organizations/settings/retrieve.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve.md",
-      "hash": "a9fb51e81e3a46eaa6880e99cbca548e9690ad9a21b4b1e28d959a770b98b3b2",
-      "last_updated": "2026-12-20T03:11:42.821306"
+      "hash": "9c82011f641f6515a5f930d08d0c8a2a50d8722cc7af4f7350f5b3bf16aecc1d",
+      "last_updated": "2026-12-24T21:10:48.324550"
     },
     "platform/api/compliance/organizations/user_preferences.md": {
       "source": "platform",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-24T18:18:28.022484",
-    "fetch_duration_seconds": 968.019687,
+    "last_fetch_completed": "2026-12-24T21:18:26.503352",
+    "fetch_duration_seconds": 1023.385506,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-24T18:18:28.022510",
+  "last_updated": "2026-12-24T21:18:26.503376",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
