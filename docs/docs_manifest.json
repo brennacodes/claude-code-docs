@@ -542,8 +542,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/claude-projects",
       "original_md_url": "https://code.claude.com/docs/en/claude-projects.md",
-      "hash": "46b0384eeda04b8246cdb80bc5d3dcca7780d321ef1ac785d138080f8c4ded96",
-      "last_updated": "2026-12-23T18:02:47.349855"
+      "hash": "b86789a3d1810f414e07f013cdad792ef353dba446226e09117c6ddd3ef239b3",
+      "last_updated": "2026-12-25T18:02:55.356927"
     },
     "claude-code/claude-security.md": {
       "source": "claude-code",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-25T15:17:55.824240",
-    "fetch_duration_seconds": 1000.632078,
+    "last_fetch_completed": "2026-12-25T18:17:20.527846",
+    "fetch_duration_seconds": 901.803177,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-25T15:17:55.824268",
+  "last_updated": "2026-12-25T18:17:20.527872",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
