@@ -726,8 +726,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/desktop",
       "original_md_url": "https://code.claude.com/docs/en/desktop.md",
-      "hash": "b851be465661cedd79547df13af60e03a32a8746cf13ca15f26d13183486d0cf",
-      "last_updated": "2026-12-22T03:03:17.804831"
+      "hash": "f0df1f0949e307eaf51aea640ceada23b95a2b5ccb860e6fdb620d0db458644a",
+      "last_updated": "2026-12-26T06:03:20.251421"
     },
     "claude-code/desktop-ios-simulator.md": {
       "source": "claude-code",
@@ -1038,24 +1038,24 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/managed-mcp",
       "original_md_url": "https://code.claude.com/docs/en/managed-mcp.md",
-      "hash": "3eee72342c72a53186a73622ba43e1949c7ba0e9fbdd7ced614445e1455100ba",
-      "last_updated": "2026-12-23T18:03:21.598546"
+      "hash": "12bab2256bbc713e223d36f5c12f16b114c9dbfee8ad567fc2ea84411ffd1cf5",
+      "last_updated": "2026-12-26T06:03:41.351637"
     },
     "claude-code/managed-settings.md": {
       "source": "claude-code",
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/managed-settings",
       "original_md_url": "https://code.claude.com/docs/en/managed-settings.md",
-      "hash": "0f5071a2583c52044306e9afd567340e4d9642396fe08106455844e01fd386db",
-      "last_updated": "2026-12-23T18:03:22.137897"
+      "hash": "4e1e48c6dc4d241f7b54c10c29d2862f569c3eb7638ab3b5fe0cdf1c6e5733ec",
+      "last_updated": "2026-12-26T06:03:41.892224"
     },
     "claude-code/mcp.md": {
       "source": "claude-code",
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/mcp",
       "original_md_url": "https://code.claude.com/docs/en/mcp.md",
-      "hash": "b751131fc9e1525de33a9a43650be09287921fac8bdfd8e2822cc798e30fc758",
-      "last_updated": "2026-12-22T03:03:40.231417"
+      "hash": "e869d13dce63974445ddff3eefee2d209be0fddb4ee67c5751669cd93d633af9",
+      "last_updated": "2026-12-26T06:03:42.445737"
     },
     "claude-code/mcp-quickstart.md": {
       "source": "claude-code",
@@ -1142,8 +1142,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/permissions",
       "original_md_url": "https://code.claude.com/docs/en/permissions.md",
-      "hash": "7a09d826de9e800e314912667c608cf29618318142df09a105090c8c94d394f4",
-      "last_updated": "2026-12-23T00:05:52.230374"
+      "hash": "afe72b0b3de31b4a1c280de81ca751928a5b71040539f891e12b99fd29ce5c3c",
+      "last_updated": "2026-12-26T06:03:48.426851"
     },
     "claude-code/platforms.md": {
       "source": "claude-code",
@@ -1246,8 +1246,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/plugins/loading",
       "original_md_url": "https://code.claude.com/docs/en/plugins/loading.md",
-      "hash": "fd26613050d2061aea0e946169e2c718e39173e48589a41803dd104fc6f54095",
-      "last_updated": "2026-12-22T03:03:53.362692"
+      "hash": "cb768bc08710a36d717b9a207f484661e00c21b07a74523f8e82b39ceddda8d1",
+      "last_updated": "2026-12-26T06:03:55.433556"
     },
     "claude-code/plugins__manifest-reference.md": {
       "source": "claude-code",
@@ -1678,8 +1678,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/server-managed-settings",
       "original_md_url": "https://code.claude.com/docs/en/server-managed-settings.md",
-      "hash": "179cc586df8e085af4ae87e80bf71f5c1b942d70edace78b3ef2a9fc6213e254",
-      "last_updated": "2026-12-22T03:04:22.864597"
+      "hash": "f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d",
+      "last_updated": "2026-12-26T06:04:24.536219"
     },
     "claude-code/sessions.md": {
       "source": "claude-code",
@@ -1878,8 +1878,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/worktrees",
       "original_md_url": "https://code.claude.com/docs/en/worktrees.md",
-      "hash": "3bef217d7ea8afea89b620e9a1596145e6e65c1dc355fe113db0b6e5b653e1d3",
-      "last_updated": "2026-12-21T18:04:56.606133"
+      "hash": "0282e01c119ea80e78dcf582d0bff8f3be387e587dc0e72d1b577588986d43bc",
+      "last_updated": "2026-12-26T06:04:38.061777"
     },
     "claude-code/zero-data-retention.md": {
       "source": "claude-code",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-26T03:19:11.948922",
-    "fetch_duration_seconds": 1004.09291,
+    "last_fetch_completed": "2026-12-26T06:19:08.298298",
+    "fetch_duration_seconds": 997.386108,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-26T03:19:11.948956",
+  "last_updated": "2026-12-26T06:19:08.298327",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
