@@ -1822,8 +1822,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/voice-dictation",
       "original_md_url": "https://code.claude.com/docs/en/voice-dictation.md",
-      "hash": "f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8",
-      "last_updated": "2026-12-11T03:05:12.641421"
+      "hash": "a91029f6aa5f64c176d3ccb12e102c7aaa6345ec68cbb341ac7f9605e83fb697",
+      "last_updated": "2026-12-29T09:04:45.206702"
     },
     "claude-code/vs-code.md": {
       "source": "claude-code",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-29T06:17:40.699227",
-    "fetch_duration_seconds": 894.563316,
+    "last_fetch_completed": "2026-12-29T09:19:25.081287",
+    "fetch_duration_seconds": 1008.908721,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-29T06:17:40.699251",
+  "last_updated": "2026-12-29T09:19:25.081317",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
