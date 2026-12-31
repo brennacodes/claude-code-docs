@@ -6702,24 +6702,24 @@
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance.md",
-      "hash": "38be76e0eddbdea5d91312d4976edaae41ad91963a8ff0ee0fda854f972f44b5",
-      "last_updated": "2026-12-24T21:10:06.616281"
+      "hash": "be11e3eff007755acd576f790df99b62189dfd919532aa7e97074d3823aefbd0",
+      "last_updated": "2026-12-31T18:10:07.375248"
     },
     "platform/api/compliance/activities.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/activities",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/activities.md",
-      "hash": "63bfea9d93183e2cdf1ce11ea29aca3faccd67728c2b451570e7097c4528e036",
-      "last_updated": "2026-12-23T21:09:53.428372"
+      "hash": "d04addef62af8766700ef81c04dc9a7370256eeb1028c41962c387e9036a2ef7",
+      "last_updated": "2026-12-31T18:10:08.318042"
     },
     "platform/api/compliance/activities/list.md": {
       "source": "platform",
       "source_name": "Claude Platform API",
       "original_url": "https://platform.claude.com/docs/en/api/compliance/activities/list",
       "original_md_url": "https://platform.claude.com/docs/en/api/compliance/activities/list.md",
-      "hash": "bfed5748e6fe1db8703fc13335df74b949557a2240874d4165407f365a0fa110",
-      "last_updated": "2026-12-23T21:09:54.392130"
+      "hash": "40b95a0ac3e928302fee1908e3ec137fee2d5e42e4b830ae35c2b987bc764a0b",
+      "last_updated": "2026-12-31T18:10:09.092806"
     },
     "platform/api/compliance/apps.md": {
       "source": "platform",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2026-12-31T15:16:14.062159",
-    "fetch_duration_seconds": 892.253235,
+    "last_fetch_completed": "2026-12-31T18:17:33.566268",
+    "fetch_duration_seconds": 928.860705,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2026-12-31T15:16:14.062186",
+  "last_updated": "2026-12-31T18:17:33.566295",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
