@@ -381,8 +381,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/artifacts",
       "original_md_url": "https://code.claude.com/docs/en/artifacts.md",
-      "hash": "f1809e28a4777639072c76f138bcab54ff33dd31fa99514edbcafab105a2c678",
-      "last_updated": "2026-12-28T18:03:03.726350"
+      "hash": "ac83e6e93f49a1d36832f1117d72db3126c7d465f44168a12b783912c85ea8f5",
+      "last_updated": "2027-01-01T18:02:28.294824"
     },
     "claude-code/authentication.md": {
       "source": "claude-code",
@@ -630,8 +630,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/code-review-setup",
       "original_md_url": "https://code.claude.com/docs/en/code-review-setup.md",
-      "hash": "871a2cdc8f80ed2cc283b26b0db312fa699f9f0cd2cdeb78f98ca2dfb62fe619",
-      "last_updated": "2026-12-18T18:03:05.888713"
+      "hash": "bb1a4d4c60507fdc96fa702c686d8d091a238c00593d446e9dbd0887bb295e05",
+      "last_updated": "2027-01-01T18:02:44.876228"
     },
     "claude-code/code-review-troubleshooting.md": {
       "source": "claude-code",
@@ -814,8 +814,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/errors",
       "original_md_url": "https://code.claude.com/docs/en/errors.md",
-      "hash": "e85700eb558414205a416345046b48d1b6fdc56dca02d68ec5544a8f9ca000f8",
-      "last_updated": "2026-12-28T18:03:34.153065"
+      "hash": "137c712bef8af309ee5ec1d5961a4be73340feeec9141e2ad96c78117d3e4606",
+      "last_updated": "2027-01-01T18:02:57.121455"
     },
     "claude-code/eval-builder.md": {
       "source": "claude-code",
@@ -1414,8 +1414,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/pr-steward-pull-requests",
       "original_md_url": "https://code.claude.com/docs/en/pr-steward-pull-requests.md",
-      "hash": "e4cbb2067e00a56a37c8e3626b80778784afc68c96079af93bb6de77ffd598f2",
-      "last_updated": "2026-12-23T18:03:47.514476"
+      "hash": "dde87d93a7ae5aae89c3973a3381663a62ddcc3f85d09eb9650c783a9f1e020a",
+      "last_updated": "2027-01-01T18:03:36.757564"
     },
     "claude-code/pr-steward-security.md": {
       "source": "claude-code",
@@ -1678,8 +1678,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/server-managed-settings",
       "original_md_url": "https://code.claude.com/docs/en/server-managed-settings.md",
-      "hash": "f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d",
-      "last_updated": "2026-12-26T06:04:24.536219"
+      "hash": "39f7df7986d20947b7d158fecb5ae5034ce1799f6d17f3e2736735f36c3ae3c5",
+      "last_updated": "2027-01-01T18:03:54.189066"
     },
     "claude-code/sessions.md": {
       "source": "claude-code",
@@ -1862,8 +1862,8 @@
       "source_name": "Claude Code",
       "original_url": "https://code.claude.com/docs/en/web-quickstart",
       "original_md_url": "https://code.claude.com/docs/en/web-quickstart.md",
-      "hash": "281d7c35a2ec04b79a62de6239b4943a183f6a782be42e9a369c988d2befc0a8",
-      "last_updated": "2026-12-21T18:04:55.424401"
+      "hash": "bdf68fd52a54ab57030bab9819d0d05a96407c8f7226a1956a5ca998dc2c2edb",
+      "last_updated": "2027-01-01T18:04:06.362748"
     },
     "claude-code/workflows.md": {
       "source": "claude-code",
@@ -12687,15 +12687,15 @@
     }
   },
   "fetch_metadata": {
-    "last_fetch_completed": "2027-01-01T15:17:55.582051",
-    "fetch_duration_seconds": 1006.864027,
+    "last_fetch_completed": "2027-01-01T18:17:01.885182",
+    "fetch_duration_seconds": 899.226889,
     "total_files": 1582,
     "total_successful": 1583,
     "total_failed": 7,
     "fetch_tool_version": "4.0",
     "multi_source": true
   },
-  "last_updated": "2027-01-01T15:17:55.582076",
+  "last_updated": "2027-01-01T18:17:01.885210",
   "base_url": "https://raw.githubusercontent.com/brennacodes/claude-code-docs/main/docs/",
   "github_repository": "brennacodes/claude-code-docs",
   "github_ref": "main",
